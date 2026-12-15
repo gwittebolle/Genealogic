@@ -1,0 +1,2250 @@
+{
+  "format": "genealogic/1",
+  "personnes": {
+    "1": {
+      "nom": "Léa Martel",
+      "naissance": {
+        "date": "2019",
+        "lieu": "Caen",
+        "dep": "14"
+      },
+      "niveau": "fam",
+      "vivant": true,
+      "sexe": "F"
+    },
+    "2": {
+      "nom": "Thomas Martel",
+      "naissance": {
+        "date": "1988",
+        "lieu": "Bayeux",
+        "dep": "14"
+      },
+      "niveau": "fam",
+      "vivant": true
+    },
+    "3": {
+      "nom": "Claire Vasseur",
+      "naissance": {
+        "date": "1990",
+        "lieu": "Arras",
+        "dep": "62"
+      },
+      "niveau": "fam",
+      "vivant": true
+    },
+    "4": {
+      "nom": "Bernard Martel",
+      "naissance": {
+        "date": "12/03/1956",
+        "lieu": "Bayeux",
+        "dep": "14"
+      },
+      "metier": "agriculteur",
+      "niveau": "fam",
+      "vivant": true
+    },
+    "5": {
+      "nom": "Yvonne Le Goff",
+      "naissance": {
+        "date": "1958",
+        "lieu": "Landerneau",
+        "dep": "29"
+      },
+      "deces": {
+        "date": "2021",
+        "lieu": "Caen",
+        "dep": "14"
+      },
+      "niveau": "fam"
+    },
+    "6": {
+      "nom": "Daniel Vasseur",
+      "naissance": {
+        "date": "1959",
+        "lieu": "Montreuil-sur-Mer",
+        "dep": "62"
+      },
+      "deces": {
+        "date": "2017",
+        "lieu": "Arras",
+        "dep": "62"
+      },
+      "metier": "instituteur",
+      "niveau": "fam"
+    },
+    "7": {
+      "nom": "Odette Dubreuil",
+      "naissance": {
+        "date": "1961",
+        "lieu": "Tulle",
+        "dep": "19"
+      },
+      "niveau": "fam",
+      "vivant": true
+    },
+    "8": {
+      "nom": "Charles Martel",
+      "naissance": {
+        "date": "07/04/1932",
+        "lieu": "Torigny-les-Villes",
+        "dep": "50"
+      },
+      "niveau": "sur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Vire Normandie, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "deces": {
+        "date": "02/11/1998",
+        "lieu": "Bayeux",
+        "dep": "14"
+      }
+    },
+    "9": {
+      "nom": "Louise Lesueur",
+      "naissance": {
+        "date": "21/11/1921",
+        "lieu": "Le Molay-Littry",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "metier": "domestique",
+      "sources": [
+        {
+          "ref": "Registre fictif de Le Molay-Littry, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "10": {
+      "nom": "Charles Le Goff",
+      "naissance": {
+        "date": "03/07/1928",
+        "lieu": "Sizun",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "11/02/1981",
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      }
+    },
+    "11": {
+      "nom": "Élisabeth Le Goff",
+      "naissance": {
+        "lieu": "Daoulas",
+        "dep": "29"
+      },
+      "niveau": "prob",
+      "deces": {
+        "date": "11/09/1967",
+        "lieu": "Sizun",
+        "dep": "29"
+      },
+      "metier": "meunier"
+    },
+    "12": {
+      "nom": "Étienne Vasseur",
+      "naissance": {
+        "date": "04/07/1926",
+        "lieu": "Hesdin-la-Forêt",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "15/02/1973",
+        "lieu": "Auxi-le-Château",
+        "dep": "62"
+      },
+      "sources": [
+        {
+          "ref": "Registre fictif de Hesdin, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Françoise (1928)"
+      ]
+    },
+    "13": {
+      "nom": "Geneviève Boulanger",
+      "naissance": {
+        "date": "12/09/1925",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "metier": "ménager",
+      "sources": [
+        {
+          "ref": "Registre fictif de Saint-Pol-sur-Ternoise, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "pere_inconnu": true,
+      "fiche": "Fille naturelle : le père n'est pas nommé dans l'acte de naissance."
+    },
+    "14": {
+      "nom": "Charles Dubreuil",
+      "naissance": {
+        "lieu": "Meymac",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "metier": "sabotier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Meymac, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "15": {
+      "nom": "Madeleine Delmas",
+      "naissance": {
+        "date": "v. 1938",
+        "lieu": "Tulle",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "21/05/1971",
+        "lieu": "Uzerche",
+        "dep": "19"
+      },
+      "metier": "tailleur de pierre",
+      "sources": [
+        {
+          "ref": "Registre fictif de Tulle, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Rose (1940)"
+      ]
+    },
+    "16": {
+      "nom": "Pierre Martel",
+      "naissance": {
+        "date": "22/08/1909",
+        "lieu": "Torigny-les-Villes",
+        "dep": "50"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "24/01/1977",
+        "lieu": "Vire Normandie",
+        "dep": "14"
+      }
+    },
+    "17": {
+      "nom": "Madeleine Lehoux",
+      "niveau": "ded",
+      "deces": {
+        "date": "01/03/1956",
+        "lieu": "Cerisy-la-Forêt",
+        "dep": "14"
+      }
+    },
+    "18": {
+      "nom": "Guillaume Jacques Lesueur",
+      "naissance": {
+        "date": "23/06/1897",
+        "lieu": "Bayeux",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "09/03/1937",
+        "lieu": "Trévières",
+        "dep": "14"
+      },
+      "metier": "laboureur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Bayeux, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "19": {
+      "nom": "Marguerite Madeleine Ozouf",
+      "naissance": {
+        "date": "26/12/1895",
+        "lieu": "Vire Normandie",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Vire Normandie, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "20": {
+      "nom": "Antoine Le Goff",
+      "naissance": {
+        "date": "03/09/1903",
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "metier": "marin",
+      "sources": [
+        {
+          "ref": "Registre fictif de Plouescat, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "21": {
+      "nom": "Rose Quéré",
+      "niveau": "prob",
+      "deces": {
+        "date": "24/11/1939",
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      },
+      "metier": "marin"
+    },
+    "22": {
+      "nom": "Michel Le Goff",
+      "naissance": {
+        "lieu": "Lesneven",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "11/08/1925",
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      },
+      "sources": [
+        {
+          "ref": "Registre fictif de Lesneven, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "23": {
+      "nom": "Anne Madeleine Kerjean",
+      "naissance": {
+        "date": "09/07/1901",
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "24/08/1976",
+        "lieu": "Sizun",
+        "dep": "29"
+      },
+      "metier": "journalier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Plouescat, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "24": {
+      "nom": "Étienne Vasseur",
+      "naissance": {
+        "lieu": "Fruges",
+        "dep": "62"
+      },
+      "niveau": "ded",
+      "deces": {
+        "date": "17/11/1979",
+        "lieu": "Fruges",
+        "dep": "62"
+      },
+      "metier": "bourrelier"
+    },
+    "25": {
+      "nom": "Madeleine Victoire Fauquembergue",
+      "naissance": {
+        "date": "v. 1892"
+      },
+      "niveau": "prob",
+      "deces": {
+        "date": "21/05/1925",
+        "lieu": "Auxi-le-Château",
+        "dep": "62"
+      },
+      "metier": "bourrelier",
+      "freres": [
+        "François (1894)"
+      ]
+    },
+    "27": {
+      "nom": "Victoire Anne Delattre",
+      "naissance": {
+        "date": "03/04/1897",
+        "lieu": "Samer",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "11/01/1973",
+        "lieu": "Auxi-le-Château",
+        "dep": "62"
+      },
+      "metier": "mulquinier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Samer, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "28": {
+      "nom": "Guillaume Dubreuil",
+      "naissance": {
+        "date": "14/06/1900",
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      },
+      "niveau": "prob",
+      "metier": "cultivateur"
+    },
+    "29": {
+      "nom": "Marguerite Catherine Soulier",
+      "naissance": {
+        "date": "v. 1899"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "12/10/1948",
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      },
+      "sources": [
+        {
+          "ref": "Registre fictif de Seilhac, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "30": {
+      "nom": "Antoine Delmas",
+      "naissance": {
+        "date": "13/06/1905",
+        "lieu": "Treignac",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "10/04/1972",
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      }
+    },
+    "31": {
+      "nom": "Catherine Lachaud",
+      "naissance": {
+        "date": "18/03/1915"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "06/01/1989",
+        "lieu": "Argentat-sur-Dordogne",
+        "dep": "19"
+      },
+      "metier": "cultivateur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Corrèze, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "32": {
+      "nom": "François Martel",
+      "naissance": {
+        "date": "v. 1881"
+      },
+      "niveau": "sur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Le Molay-Littry, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Jean (1883)"
+      ]
+    },
+    "33": {
+      "nom": "Jeanne Lesueur",
+      "naissance": {
+        "date": "26/02/1885"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "10/11/1924",
+        "lieu": "Le Molay-Littry",
+        "dep": "14"
+      },
+      "metier": "cultivateur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Balleroy-sur-Drôme, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "34": {
+      "nom": "Joseph Lehoux",
+      "naissance": {
+        "date": "28/09/1884",
+        "lieu": "Torigny-les-Villes",
+        "dep": "50"
+      },
+      "niveau": "sur",
+      "metier": "herbager",
+      "sources": [
+        {
+          "ref": "Registre fictif de Torigny-les-Villes, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Rose (1886)"
+      ]
+    },
+    "35": {
+      "nom": "Madeleine Martel",
+      "naissance": {
+        "date": "16/08/1880",
+        "lieu": "Vire Normandie",
+        "dep": "14"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "26/08/1943",
+        "lieu": "Bayeux",
+        "dep": "14"
+      },
+      "metier": "herbager",
+      "freres": [
+        "Marguerite (1882)"
+      ]
+    },
+    "36": {
+      "nom": "Louis Lesueur",
+      "naissance": {
+        "date": "27/04/1864"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "05/10/1905",
+        "lieu": "Isigny-sur-Mer",
+        "dep": "14"
+      },
+      "sources": [
+        {
+          "ref": "Registre fictif de Saint-Lô, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "38": {
+      "nom": "Julien Ozouf",
+      "naissance": {
+        "date": "16/01/1869",
+        "lieu": "Saint-Lô",
+        "dep": "50"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "26/02/1901",
+        "lieu": "Bayeux",
+        "dep": "14"
+      },
+      "metier": "meunier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Saint-Lô, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "39": {
+      "nom": "Rose Françoise Anquetil",
+      "naissance": {
+        "date": "14/12/1865",
+        "lieu": "Isigny-sur-Mer",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "metier": "journalier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Isigny-sur-Mer, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "40": {
+      "nom": "Jacques Nicolas Le Goff",
+      "naissance": {
+        "date": "28/12/1871",
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "22/10/1943",
+        "lieu": "Lesneven",
+        "dep": "29"
+      },
+      "metier": "marin",
+      "sources": [
+        {
+          "ref": "Registre fictif de Plouescat, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "41": {
+      "nom": "Élisabeth Françoise Guivarc'h",
+      "naissance": {
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "niveau": "ded",
+      "deces": {
+        "date": "28/12/1939",
+        "lieu": "Daoulas",
+        "dep": "29"
+      },
+      "metier": "journalier"
+    },
+    "42": {
+      "nom": "Joseph Quéré",
+      "naissance": {
+        "date": "05/05/1869"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "02/10/1948",
+        "lieu": "Plougastel-Daoulas",
+        "dep": "29"
+      },
+      "metier": "pêcheur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Plougastel-Daoulas, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "43": {
+      "nom": "Rose Marguerite Kerjean",
+      "naissance": {
+        "date": "06/09/1881",
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "niveau": "prob",
+      "metier": "pêcheur"
+    },
+    "44": {
+      "nom": "Charles Le Goff",
+      "naissance": {
+        "lieu": "Morlaix",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "21/12/1943",
+        "lieu": "Morlaix",
+        "dep": "29"
+      },
+      "metier": "ménagère",
+      "sources": [
+        {
+          "ref": "Registre fictif de Morlaix, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "45": {
+      "nom": "Madeleine Madeleine Tanguy",
+      "naissance": {
+        "date": "11/04/1873",
+        "lieu": "Daoulas",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "09/10/1929",
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      }
+    },
+    "46": {
+      "nom": "Nicolas Jean Kerjean",
+      "naissance": {
+        "date": "26/03/1877"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "19/08/1910",
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "metier": "journalier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Daoulas, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Michel (1879)"
+      ]
+    },
+    "47": {
+      "nom": "Jeanne Élisabeth Cozic",
+      "naissance": {
+        "lieu": "Daoulas",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "metier": "tailleur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Daoulas, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "48": {
+      "nom": "Pierre Vasseur",
+      "naissance": {
+        "date": "14/02/1877",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "metier": "fileuse",
+      "sources": [
+        {
+          "ref": "Registre fictif de Saint-Pol-sur-Ternoise, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Étienne (1879)"
+      ]
+    },
+    "49": {
+      "nom": "Françoise Wimet",
+      "naissance": {
+        "lieu": "Montreuil-sur-Mer",
+        "dep": "62"
+      },
+      "niveau": "prob",
+      "deces": {
+        "date": "02/01/1902",
+        "lieu": "Frévent",
+        "dep": "62"
+      },
+      "metier": "bourrelier"
+    },
+    "50": {
+      "nom": "Pierre Fauquembergue",
+      "naissance": {
+        "date": "v. 1866",
+        "lieu": "Hesdin-la-Forêt",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "metier": "ménager",
+      "sources": [
+        {
+          "ref": "Registre fictif de Hesdin, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "51": {
+      "nom": "Françoise Dewailly",
+      "naissance": {
+        "date": "12/03/1860",
+        "lieu": "Fruges",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "27/10/1894",
+        "lieu": "Étaples",
+        "dep": "62"
+      },
+      "metier": "ménager",
+      "sources": [
+        {
+          "ref": "Registre fictif de Fruges, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "54": {
+      "nom": "Julien Delattre",
+      "niveau": "sur",
+      "deces": {
+        "date": "21/02/1910",
+        "lieu": "Hesdin-la-Forêt",
+        "dep": "62"
+      },
+      "metier": "ménager",
+      "sources": [
+        {
+          "ref": "Registre fictif de Frévent, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "55": {
+      "nom": "Françoise Geneviève Wimet",
+      "naissance": {
+        "date": "v. 1868",
+        "lieu": "Hesdin-la-Forêt",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "metier": "couturière",
+      "sources": [
+        {
+          "ref": "Registre fictif de Hesdin, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "56": {
+      "nom": "François Dubreuil",
+      "naissance": {
+        "lieu": "Argentat-sur-Dordogne",
+        "dep": "19"
+      },
+      "niveau": "ama"
+    },
+    "57": {
+      "nom": "Rose Peyrat",
+      "naissance": {
+        "date": "16/04/1869",
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "16/04/1929",
+        "lieu": "Égletons",
+        "dep": "19"
+      },
+      "metier": "métayer",
+      "sources": [
+        {
+          "ref": "Registre fictif de Brive-la-Gaillarde, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "58": {
+      "nom": "Charles Soulier",
+      "naissance": {
+        "date": "v. 1875",
+        "lieu": "Uzerche",
+        "dep": "19"
+      },
+      "niveau": "prob",
+      "metier": "colon"
+    },
+    "60": {
+      "nom": "Charles Guillaume Delmas",
+      "naissance": {
+        "date": "26/05/1877"
+      },
+      "niveau": "ded",
+      "deces": {
+        "date": "06/10/1911",
+        "lieu": "Argentat-sur-Dordogne",
+        "dep": "19"
+      },
+      "metier": "scieur de long"
+    },
+    "61": {
+      "nom": "Marguerite Chabrat",
+      "naissance": {
+        "date": "15/06/1880",
+        "lieu": "Tulle",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "metier": "cultivateur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Tulle, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "62": {
+      "nom": "Étienne Lachaud",
+      "naissance": {
+        "date": "17/02/1886"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "20/09/1927",
+        "lieu": "Corrèze",
+        "dep": "19"
+      },
+      "metier": "métayer",
+      "sources": [
+        {
+          "ref": "Registre fictif de Égletons, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "63": {
+      "nom": "Catherine Vergne",
+      "naissance": {
+        "date": "18/12/1882",
+        "lieu": "Treignac",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "20/11/1926",
+        "lieu": "Uzerche",
+        "dep": "19"
+      },
+      "metier": "cultivateur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Treignac, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "64": {
+      "nom": "Michel Guillaume Martel",
+      "naissance": {
+        "date": "v. 1858",
+        "lieu": "Trévières",
+        "dep": "14"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "02/11/1924",
+        "lieu": "Cerisy-la-Forêt",
+        "dep": "14"
+      },
+      "metier": "laboureur"
+    },
+    "65": {
+      "nom": "Louise Victoire Anquetil",
+      "naissance": {
+        "date": "15/05/1852",
+        "lieu": "Balleroy-sur-Drôme",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "11/07/1893",
+        "lieu": "Le Molay-Littry",
+        "dep": "14"
+      },
+      "metier": "journalier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Balleroy-sur-Drôme, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "François (1854)"
+      ]
+    },
+    "66": {
+      "nom": "Étienne Lesueur",
+      "naissance": {
+        "date": "07/09/1863",
+        "lieu": "Saint-Lô",
+        "dep": "50"
+      },
+      "niveau": "ama",
+      "metier": "domestique"
+    },
+    "71": {
+      "nom": "Marie Martel",
+      "naissance": {
+        "date": "26/02/1853",
+        "lieu": "Balleroy-sur-Drôme",
+        "dep": "14"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "16/06/1888",
+        "lieu": "Balleroy-sur-Drôme",
+        "dep": "14"
+      },
+      "metier": "meunier",
+      "freres": [
+        "Antoine (1855)"
+      ]
+    },
+    "72": {
+      "nom": "Joseph Lesueur",
+      "naissance": {
+        "date": "07/06/1833"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "15/08/1894",
+        "lieu": "Bayeux",
+        "dep": "14"
+      },
+      "metier": "cultivateur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Isigny-sur-Mer, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Jeanne (1835)"
+      ]
+    },
+    "76": {
+      "nom": "François François Ozouf",
+      "naissance": {
+        "date": "09/01/1838",
+        "lieu": "Isigny-sur-Mer",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "01/03/1885",
+        "lieu": "Saint-Lô",
+        "dep": "50"
+      },
+      "metier": "cultivateur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Isigny-sur-Mer, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "78": {
+      "nom": "Julien Anquetil",
+      "naissance": {
+        "date": "28/12/1837",
+        "lieu": "Trévières",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "20/03/1874",
+        "lieu": "Trévières",
+        "dep": "14"
+      },
+      "metier": "journalier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Trévières, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "79": {
+      "nom": "Marguerite Vimont",
+      "naissance": {
+        "date": "13/01/1832"
+      },
+      "niveau": "ama",
+      "metier": "charron"
+    },
+    "80": {
+      "nom": "Jean Le Goff",
+      "naissance": {
+        "date": "01/02/1838"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "23/05/1878",
+        "lieu": "Saint-Pol-de-Léon",
+        "dep": "29"
+      },
+      "metier": "tisserande"
+    },
+    "81": {
+      "nom": "Marguerite Jeanne Le Meur",
+      "naissance": {
+        "date": "17/02/1840",
+        "lieu": "Landerneau",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "24/11/1917",
+        "lieu": "Daoulas",
+        "dep": "29"
+      },
+      "freres": [
+        "Julien (1842)"
+      ]
+    },
+    "82": {
+      "nom": "Michel Guivarc'h",
+      "naissance": {
+        "date": "16/08/1845",
+        "lieu": "Landerneau",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "metier": "ménagère"
+    },
+    "84": {
+      "nom": "Louis Quéré",
+      "naissance": {
+        "date": "15/09/1845",
+        "lieu": "Landerneau",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Landerneau, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "87": {
+      "nom": "Marguerite Tanguy",
+      "niveau": "sur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Saint-Pol-de-Léon, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "88": {
+      "nom": "Joseph Le Goff",
+      "naissance": {
+        "date": "01/07/1846",
+        "lieu": "Daoulas",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "11/01/1908",
+        "lieu": "Landerneau",
+        "dep": "29"
+      },
+      "sources": [
+        {
+          "ref": "Registre fictif de Daoulas, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "89": {
+      "nom": "Jeanne Jaouen",
+      "naissance": {
+        "date": "06/10/1847",
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "24/12/1892",
+        "lieu": "Lesneven",
+        "dep": "29"
+      },
+      "metier": "tailleur"
+    },
+    "91": {
+      "nom": "Anne Le Goff",
+      "naissance": {
+        "lieu": "Morlaix",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "24/11/1869",
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "metier": "journalier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Morlaix, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "93": {
+      "nom": "Geneviève Élisabeth Le Roux",
+      "naissance": {
+        "date": "23/10/1847",
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "05/12/1905",
+        "lieu": "Morlaix",
+        "dep": "29"
+      },
+      "metier": "tailleur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Plouguerneau, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "94": {
+      "nom": "François Cozic",
+      "naissance": {
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "07/01/1894",
+        "lieu": "Landerneau",
+        "dep": "29"
+      },
+      "sources": [
+        {
+          "ref": "Registre fictif de Plouescat, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "95": {
+      "nom": "Marie Kerjean",
+      "naissance": {
+        "date": "14/09/1840",
+        "lieu": "Sizun",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "21/12/1873",
+        "lieu": "Lesneven",
+        "dep": "29"
+      },
+      "metier": "marin",
+      "sources": [
+        {
+          "ref": "Registre fictif de Sizun, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "96": {
+      "nom": "Michel Vasseur",
+      "naissance": {
+        "date": "12/11/1851",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "03/02/1892",
+        "lieu": "Hesdin-la-Forêt",
+        "dep": "62"
+      },
+      "freres": [
+        "Jacques (1853)"
+      ]
+    },
+    "97": {
+      "nom": "Élisabeth Wimet",
+      "naissance": {
+        "lieu": "Samer",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "20/07/1887",
+        "lieu": "Étaples",
+        "dep": "62"
+      },
+      "metier": "fileuse"
+    },
+    "101": {
+      "nom": "Geneviève Vasseur",
+      "naissance": {
+        "date": "21/02/1838",
+        "lieu": "Samer",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "08/08/1885",
+        "lieu": "Fruges",
+        "dep": "62"
+      },
+      "metier": "fileuse"
+    },
+    "102": {
+      "nom": "Charles Dewailly",
+      "naissance": {
+        "date": "18/06/1826",
+        "lieu": "Desvres",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "18/03/1900",
+        "lieu": "Montreuil-sur-Mer",
+        "dep": "62"
+      },
+      "metier": "mineur"
+    },
+    "103": {
+      "nom": "Rose Dewailly",
+      "naissance": {
+        "date": "v. 1826",
+        "lieu": "Hesdin-la-Forêt",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "04/11/1882",
+        "lieu": "Fruges",
+        "dep": "62"
+      },
+      "metier": "fileuse",
+      "sources": [
+        {
+          "ref": "Registre fictif de Hesdin, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Marie (1828)"
+      ]
+    },
+    "108": {
+      "nom": "Jean Delattre",
+      "naissance": {
+        "date": "v. 1840",
+        "lieu": "Samer",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "20/04/1879",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "metier": "ménager",
+      "sources": [
+        {
+          "ref": "Registre fictif de Samer, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "109": {
+      "nom": "Louise Rose Delattre",
+      "naissance": {
+        "lieu": "Desvres",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "18/10/1867",
+        "lieu": "Montreuil-sur-Mer",
+        "dep": "62"
+      },
+      "metier": "mulquinier"
+    },
+    "110": {
+      "nom": "Guillaume Wimet",
+      "naissance": {
+        "date": "14/08/1842"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "21/03/1904",
+        "lieu": "Desvres",
+        "dep": "62"
+      },
+      "metier": "manouvrier"
+    },
+    "111": {
+      "nom": "Jeanne Delattre",
+      "naissance": {
+        "date": "01/04/1844",
+        "lieu": "Fruges",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "24/10/1916",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "metier": "ménager"
+    },
+    "112": {
+      "nom": "Jean Dubreuil",
+      "naissance": {
+        "date": "15/02/1844",
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      },
+      "niveau": "ama"
+    },
+    "113": {
+      "nom": "Marguerite Rose Bouyssou",
+      "naissance": {
+        "date": "20/06/1842",
+        "lieu": "Meymac",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "metier": "cultivateur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Meymac, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Nicolas (1844)"
+      ]
+    },
+    "115": {
+      "nom": "Élisabeth Élisabeth Chassagne",
+      "naissance": {
+        "lieu": "Treignac",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "22/10/1883",
+        "lieu": "Treignac",
+        "dep": "19"
+      }
+    },
+    "116": {
+      "nom": "Nicolas Soulier",
+      "naissance": {
+        "date": "02/08/1851",
+        "lieu": "Tulle",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "23/08/1929",
+        "lieu": "Corrèze",
+        "dep": "19"
+      },
+      "metier": "sabotier",
+      "freres": [
+        "Jeanne (1853)"
+      ]
+    },
+    "117": {
+      "nom": "Marie Mazeyrie",
+      "naissance": {
+        "date": "v. 1847"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "06/04/1908",
+        "lieu": "Seilhac",
+        "dep": "19"
+      },
+      "metier": "sabotier"
+    },
+    "121": {
+      "nom": "Jeanne Bouyssou",
+      "naissance": {
+        "date": "08/05/1848",
+        "lieu": "Argentat-sur-Dordogne",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "01/11/1915",
+        "lieu": "Meymac",
+        "dep": "19"
+      },
+      "metier": "ménagère",
+      "sources": [
+        {
+          "ref": "Registre fictif de Argentat-sur-Dordogne, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Guillaume (1850)"
+      ]
+    },
+    "122": {
+      "nom": "Charles Chabrat",
+      "naissance": {
+        "date": "04/09/1855",
+        "lieu": "Tulle",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "metier": "sabotier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Tulle, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "124": {
+      "nom": "Louis Lachaud",
+      "naissance": {
+        "date": "v. 1864",
+        "lieu": "Treignac",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "11/02/1926",
+        "lieu": "Uzerche",
+        "dep": "19"
+      }
+    },
+    "126": {
+      "nom": "Joseph Pierre Vergne",
+      "naissance": {
+        "date": "03/05/1849",
+        "lieu": "Seilhac",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "09/03/1920",
+        "lieu": "Tulle",
+        "dep": "19"
+      },
+      "metier": "tailleur de pierre"
+    },
+    "129": {
+      "nom": "Marie Lehoux",
+      "naissance": {
+        "date": "12/06/1826",
+        "lieu": "Isigny-sur-Mer",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "09/10/1877",
+        "lieu": "Vire Normandie",
+        "dep": "14"
+      },
+      "metier": "meunier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Isigny-sur-Mer, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "130": {
+      "nom": "Guillaume Anquetil",
+      "naissance": {
+        "date": "11/05/1821"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "22/10/1872",
+        "lieu": "Saint-Lô",
+        "dep": "50"
+      }
+    },
+    "131": {
+      "nom": "Marie Louise Lefranc",
+      "naissance": {
+        "date": "15/06/1830",
+        "lieu": "Bayeux",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "08/03/1899",
+        "lieu": "Le Molay-Littry",
+        "dep": "14"
+      },
+      "sources": [
+        {
+          "ref": "Registre fictif de Bayeux, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "132": {
+      "nom": "Pierre Lesueur",
+      "naissance": {
+        "date": "19/04/1836",
+        "lieu": "Vire Normandie",
+        "dep": "14"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "18/08/1870",
+        "lieu": "Bayeux",
+        "dep": "14"
+      }
+    },
+    "133": {
+      "nom": "Marie Lehoux",
+      "naissance": {
+        "date": "07/07/1828",
+        "lieu": "Balleroy-sur-Drôme",
+        "dep": "14"
+      },
+      "niveau": "ama",
+      "metier": "meunier"
+    },
+    "142": {
+      "nom": "Antoine Martel",
+      "naissance": {
+        "date": "21/11/1821"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "03/07/1876",
+        "lieu": "Trévières",
+        "dep": "14"
+      },
+      "metier": "cultivateur"
+    },
+    "145": {
+      "nom": "Marguerite Marie Lesueur",
+      "niveau": "ama",
+      "deces": {
+        "date": "27/02/1869",
+        "lieu": "Saint-Lô",
+        "dep": "50"
+      },
+      "metier": "fileuse"
+    },
+    "152": {
+      "nom": "Michel Ozouf",
+      "naissance": {
+        "date": "v. 1811",
+        "lieu": "Le Molay-Littry",
+        "dep": "14"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "20/09/1875",
+        "lieu": "Trévières",
+        "dep": "14"
+      }
+    },
+    "153": {
+      "nom": "Marguerite Marie",
+      "naissance": {
+        "date": "25/04/1816",
+        "lieu": "Isigny-sur-Mer",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "26/02/1862",
+        "lieu": "Le Molay-Littry",
+        "dep": "14"
+      },
+      "metier": "meunier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Isigny-sur-Mer, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "157": {
+      "nom": "Louise Hébert",
+      "naissance": {
+        "date": "21/11/1803",
+        "lieu": "Le Molay-Littry",
+        "dep": "14"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "27/07/1875",
+        "lieu": "Bayeux",
+        "dep": "14"
+      }
+    },
+    "159": {
+      "nom": "Élisabeth Martel",
+      "naissance": {
+        "date": "v. 1805",
+        "lieu": "Bayeux",
+        "dep": "14"
+      },
+      "niveau": "sur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Bayeux, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "161": {
+      "nom": "Jeanne Jeanne Morvan",
+      "naissance": {
+        "date": "23/01/1811"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "07/05/1873",
+        "lieu": "Saint-Pol-de-Léon",
+        "dep": "29"
+      },
+      "metier": "tisserande",
+      "sources": [
+        {
+          "ref": "Registre fictif de Landerneau, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ],
+      "freres": [
+        "Michel (1813)"
+      ]
+    },
+    "162": {
+      "nom": "Michel Le Meur",
+      "naissance": {
+        "date": "24/01/1812",
+        "lieu": "Sizun",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "26/10/1857",
+        "lieu": "Daoulas",
+        "dep": "29"
+      },
+      "freres": [
+        "Charles (1814)"
+      ]
+    },
+    "163": {
+      "nom": "Catherine Prigent",
+      "naissance": {
+        "date": "21/06/1813"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "18/10/1870",
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      },
+      "metier": "tisserande",
+      "freres": [
+        "Pierre (1815)"
+      ]
+    },
+    "164": {
+      "nom": "Michel Guivarc'h",
+      "naissance": {
+        "date": "08/02/1820"
+      },
+      "niveau": "ama"
+    },
+    "174": {
+      "nom": "Joseph Tanguy",
+      "naissance": {
+        "date": "24/04/1824",
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "13/12/1895",
+        "lieu": "Sizun",
+        "dep": "29"
+      },
+      "metier": "tailleur"
+    },
+    "175": {
+      "nom": "Victoire Le Meur",
+      "naissance": {
+        "date": "24/03/1830",
+        "lieu": "Landerneau",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "28/08/1899",
+        "lieu": "Lesneven",
+        "dep": "29"
+      },
+      "metier": "marin"
+    },
+    "176": {
+      "nom": "Nicolas Charles Le Goff",
+      "naissance": {
+        "date": "v. 1820",
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "15/09/1871",
+        "lieu": "Lesneven",
+        "dep": "29"
+      },
+      "metier": "marin"
+    },
+    "182": {
+      "nom": "Louis Le Goff",
+      "naissance": {
+        "date": "v. 1804",
+        "lieu": "Plouescat",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "19/04/1864",
+        "lieu": "Landerneau",
+        "dep": "29"
+      },
+      "metier": "journalier"
+    },
+    "183": {
+      "nom": "Élisabeth Marguerite Prigent",
+      "naissance": {
+        "lieu": "Saint-Pol-de-Léon",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "25/03/1843",
+        "lieu": "Morlaix",
+        "dep": "29"
+      },
+      "metier": "meunier"
+    },
+    "186": {
+      "nom": "Jean Le Roux",
+      "naissance": {
+        "lieu": "Saint-Pol-de-Léon",
+        "dep": "29"
+      },
+      "niveau": "sur",
+      "metier": "tailleur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Saint-Pol-de-Léon, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "187": {
+      "nom": "Victoire Jaouen",
+      "naissance": {
+        "date": "v. 1825",
+        "lieu": "Sizun",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "metier": "cultivateur"
+    },
+    "188": {
+      "nom": "Guillaume Cozic",
+      "naissance": {
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "12/08/1877",
+        "lieu": "Plouguerneau",
+        "dep": "29"
+      },
+      "metier": "cultivateur"
+    },
+    "189": {
+      "nom": "Marie Tanguy",
+      "naissance": {
+        "date": "11/02/1818"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "22/12/1889",
+        "lieu": "Daoulas",
+        "dep": "29"
+      },
+      "metier": "goémonier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Lesneven, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "191": {
+      "nom": "Madeleine Madeleine Le Roux",
+      "naissance": {
+        "date": "22/03/1817",
+        "lieu": "Sizun",
+        "dep": "29"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "10/05/1860",
+        "lieu": "Daoulas",
+        "dep": "29"
+      }
+    },
+    "192": {
+      "nom": "Nicolas Joseph Vasseur",
+      "naissance": {
+        "date": "21/08/1821",
+        "lieu": "Samer",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "24/01/1869",
+        "lieu": "Fruges",
+        "dep": "62"
+      },
+      "metier": "ménager",
+      "sources": [
+        {
+          "ref": "Registre fictif de Samer, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "193": {
+      "nom": "Louise Marguerite Hochart",
+      "naissance": {
+        "date": "02/05/1820",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "metier": "cultivateur"
+    },
+    "194": {
+      "nom": "Joseph Wimet",
+      "naissance": {
+        "date": "v. 1818",
+        "lieu": "Fruges",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "09/08/1883",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "metier": "brasseur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Fruges, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "195": {
+      "nom": "Élisabeth Leclercq",
+      "naissance": {
+        "date": "04/06/1821",
+        "lieu": "Hesdin-la-Forêt",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "06/09/1890",
+        "lieu": "Desvres",
+        "dep": "62"
+      },
+      "metier": "manouvrier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Hesdin, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "203": {
+      "nom": "Rose Delattre",
+      "naissance": {
+        "date": "08/07/1809",
+        "lieu": "Frévent",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "23/08/1847",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "metier": "bourrelier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Frévent, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "205": {
+      "nom": "Marie Delpierre",
+      "naissance": {
+        "lieu": "Samer",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "20/11/1845",
+        "lieu": "Desvres",
+        "dep": "62"
+      },
+      "metier": "ménager"
+    },
+    "207": {
+      "nom": "Geneviève Vasseur",
+      "naissance": {
+        "date": "v. 1791",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "25/01/1828",
+        "lieu": "Montreuil-sur-Mer",
+        "dep": "62"
+      },
+      "metier": "brasseur"
+    },
+    "216": {
+      "nom": "François Guillaume Delattre",
+      "naissance": {
+        "date": "22/07/1813",
+        "lieu": "Fruges",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "23/08/1878",
+        "lieu": "Hesdin-la-Forêt",
+        "dep": "62"
+      },
+      "metier": "brasseur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Fruges, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "217": {
+      "nom": "Geneviève Wimet",
+      "naissance": {
+        "date": "08/01/1809",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "metier": "fileuse"
+    },
+    "220": {
+      "nom": "Julien Wimet",
+      "naissance": {
+        "date": "23/05/1814",
+        "lieu": "Saint-Pol-sur-Ternoise",
+        "dep": "62"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "06/03/1874",
+        "lieu": "Samer",
+        "dep": "62"
+      },
+      "metier": "mineur",
+      "sources": [
+        {
+          "ref": "Registre fictif de Saint-Pol-sur-Ternoise, mariage de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "221": {
+      "nom": "Louise Lebas",
+      "naissance": {
+        "date": "v. 1815",
+        "lieu": "Étaples",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "23/01/1862",
+        "lieu": "Hesdin-la-Forêt",
+        "dep": "62"
+      },
+      "metier": "manouvrier"
+    },
+    "223": {
+      "nom": "Geneviève Élisabeth Vasseur",
+      "naissance": {
+        "date": "04/08/1815",
+        "lieu": "Auxi-le-Château",
+        "dep": "62"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "24/10/1846",
+        "lieu": "Samer",
+        "dep": "62"
+      },
+      "metier": "mulquinier"
+    },
+    "224": {
+      "nom": "Nicolas Dubreuil",
+      "niveau": "ama",
+      "deces": {
+        "date": "17/09/1876",
+        "lieu": "Tulle",
+        "dep": "19"
+      }
+    },
+    "227": {
+      "nom": "Geneviève Peyrat",
+      "naissance": {
+        "date": "03/07/1808",
+        "lieu": "Égletons",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "15/03/1847",
+        "lieu": "Meymac",
+        "dep": "19"
+      },
+      "metier": "cordonnier",
+      "sources": [
+        {
+          "ref": "Registre fictif de Égletons, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "230": {
+      "nom": "Pierre Étienne Chassagne",
+      "naissance": {
+        "lieu": "Uzerche",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "27/06/1889",
+        "lieu": "Treignac",
+        "dep": "19"
+      },
+      "metier": "ménagère"
+    },
+    "231": {
+      "nom": "Françoise Chassagne",
+      "naissance": {
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "24/07/1870",
+        "lieu": "Égletons",
+        "dep": "19"
+      },
+      "sources": [
+        {
+          "ref": "Registre fictif de Brive-la-Gaillarde, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "232": {
+      "nom": "Jacques Soulier",
+      "naissance": {
+        "date": "v. 1826",
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "25/10/1905",
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      },
+      "metier": "maçon"
+    },
+    "233": {
+      "nom": "Jeanne Soulier",
+      "naissance": {
+        "date": "v. 1821",
+        "lieu": "Uzerche",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "03/09/1890",
+        "lieu": "Égletons",
+        "dep": "19"
+      },
+      "metier": "cultivateur"
+    },
+    "234": {
+      "nom": "Jacques Jean Mazeyrie",
+      "naissance": {
+        "date": "09/08/1823"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "28/01/1866",
+        "lieu": "Corrèze",
+        "dep": "19"
+      },
+      "metier": "maçon"
+    },
+    "235": {
+      "nom": "Catherine Lachaud",
+      "naissance": {
+        "date": "19/04/1812",
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "20/06/1874",
+        "lieu": "Brive-la-Gaillarde",
+        "dep": "19"
+      }
+    },
+    "244": {
+      "nom": "Nicolas Jean Chabrat",
+      "naissance": {
+        "date": "v. 1831"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "28/05/1910",
+        "lieu": "Meymac",
+        "dep": "19"
+      }
+    },
+    "248": {
+      "nom": "Guillaume Étienne Lachaud",
+      "naissance": {
+        "date": "20/09/1829",
+        "lieu": "Uzerche",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "27/05/1898",
+        "lieu": "Uzerche",
+        "dep": "19"
+      }
+    },
+    "249": {
+      "nom": "Marie Delmas",
+      "naissance": {
+        "date": "09/07/1829",
+        "lieu": "Corrèze",
+        "dep": "19"
+      },
+      "niveau": "sur",
+      "deces": {
+        "date": "13/04/1886",
+        "lieu": "Argentat-sur-Dordogne",
+        "dep": "19"
+      },
+      "metier": "maçon",
+      "sources": [
+        {
+          "ref": "Registre fictif de Corrèze, baptême de l'enfant (source inventée pour la démonstration)"
+        }
+      ]
+    },
+    "252": {
+      "nom": "Antoine Louis Vergne",
+      "naissance": {
+        "date": "27/08/1814"
+      },
+      "niveau": "ama",
+      "deces": {
+        "date": "03/05/1881",
+        "lieu": "Argentat-sur-Dordogne",
+        "dep": "19"
+      },
+      "metier": "ménagère"
+    },
+    "253": {
+      "nom": "Louise Catherine Vergne",
+      "naissance": {
+        "date": "20/11/1826",
+        "lieu": "Uzerche",
+        "dep": "19"
+      },
+      "niveau": "ama",
+      "metier": "cultivateur"
+    }
+  },
+  "implexes": {}
+}

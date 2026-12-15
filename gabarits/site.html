@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>__PRENOM__ · la mémoire des lignées</title>
+<style>
+  :root {
+    --fond: #04060c; --fond2: #0a1120; --trait: rgba(140, 200, 255, .16); --trait2: rgba(140, 200, 255, .34);
+    --texte: #dfeaf7; --doux: #8296ad; --accent: #7fd6ff; --vert: #7ff0c8;
+    __TEINTES__ --fil: #ffcf6b; --alerte: #ff8f7a;
+    --ui: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: radial-gradient(1200px 900px at 38% 45%, var(--fond2), var(--fond) 70%); color: var(--texte); font: 15px/1.5 var(--ui); overflow: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 470px; height: 100%; }
+  .scene { position: relative; min-height: 0; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas.main { cursor: pointer; }
+  .scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px); }
+
+  .tete { position: absolute; left: 22px; top: 18px; z-index: 5; width: min(230px, calc(100% - 44px)); }
+  .tete h1 { margin: 0; font-size: 25px; font-weight: 300; letter-spacing: .34em; text-transform: uppercase; }
+  .tete h1 b { font-weight: 600; color: var(--fil); }
+  .mono { font: 11px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+  .cherche { margin-top: 12px; position: relative; }
+  .cherche input { width: 100%; padding: 8px 10px 8px 28px; background: #080e1a; border: 1px solid var(--trait); color: var(--texte); font: 13px var(--mono); outline: none; }
+  .cherche input:focus { border-color: var(--accent); }
+  .cherche::before { content: "⌕"; position: absolute; left: 9px; top: 4px; color: var(--doux); font-size: 16px; }
+  .resultats { position: absolute; left: 0; right: 0; top: 100%; background: #060a14; border: 1px solid var(--trait2); border-top: 0; max-height: 50vh; overflow: auto; display: none; }
+  .resultats button { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 6px 10px; font-size: 13px; }
+  .resultats button:hover, .resultats button.sel { background: rgba(127, 214, 255, .12); }
+  .resultats small { color: var(--doux); font: 11px var(--mono); white-space: nowrap; }
+
+  .onglets { display: grid; margin-top: 12px; border: 1px solid var(--trait); width: 170px; }
+  .onglets button { text-align: left; padding: 7px 13px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); background: rgba(8, 14, 26, .7); }
+  .onglets button[aria-pressed="true"] { color: var(--fond); background: var(--fil); }
+  .scene[data-onglet="carte"] #ciel, .scene[data-onglet="ciel"] #carte, .scene[data-onglet="ciel"] .temps, .scene[data-onglet="ciel"] #lieu { display: none !important; }
+  .temps { position: absolute; left: 22px; right: 28px; bottom: 50px; z-index: 3; display: flex; align-items: center; gap: 14px; }
+  .temps button { width: 36px; height: 36px; flex: none; border: 1px solid var(--trait2); background: rgba(8, 14, 26, .8); color: var(--fil); font-size: 13px; }
+  .temps button:hover { border-color: var(--fil); }
+  .temps input { flex: 1; min-width: 80px; -webkit-appearance: none; appearance: none; height: 3px; border-radius: 2px; background: var(--trait); outline-offset: 6px; }
+  .temps input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--fil); border: 0; cursor: pointer; }
+  .temps input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--fil); border: 0; cursor: pointer; }
+  .temps input::-moz-range-track { height: 3px; background: var(--trait); border-radius: 2px; }
+  .scene[data-onglet="carte"] .legende { bottom: 104px; }
+  .temps output { flex: none; font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--doux); }
+  .temps output b { font: 26px var(--mono); color: var(--fil); font-weight: 400; margin-right: 8px; font-variant-numeric: tabular-nums; vertical-align: -3px; }
+  #lieu { position: absolute; left: 22px; top: 252px; z-index: 3; width: 300px; max-height: calc(100% - 380px); overflow: auto; display: none; background: rgba(6, 10, 20, .94); border: 1px solid var(--trait2); scrollbar-width: thin; }
+  #lieu .mono { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: rgba(6, 10, 20, .98); color: var(--fil); border-bottom: 1px solid var(--trait); }
+  #lieu button[data-s] { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 5px 10px; font-size: 13px; }
+  #lieu button[data-s]:hover { background: rgba(127, 214, 255, .12); }
+  #lieu small { color: var(--doux); font: 11px var(--mono); white-space: nowrap; }
+
+  .legende button[data-l] { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-align: left; padding: 1px 8px 1px 0; border-left: 2px solid transparent; }
+  .legende button[data-l]:hover { color: var(--texte); }
+  .legende button[data-l][aria-pressed="true"] { color: var(--texte); border-left-color: var(--fil); padding-left: 6px; }
+  #statsBtn { display: block; width: 170px; text-align: left; margin-top: -1px; padding: 7px 13px; border: 1px solid var(--trait); background: rgba(8, 14, 26, .7); font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
+  #statsBtn:hover { border-color: var(--fil); color: var(--fil); }
+  .stats { position: fixed; inset: 0; z-index: 18; background: rgba(2, 3, 7, .78); display: none; place-items: center; padding: 24px; }
+  .stats.ouverte { display: grid; }
+  .stats section { position: relative; width: min(920px, 100%); max-height: 100%; overflow: auto; padding: 26px 30px 34px; background: linear-gradient(180deg, #0b1323, #060a14); border: 1px solid var(--trait2); scrollbar-width: thin; }
+  .stats h2 { margin: 0 0 16px; font-size: 22px; font-weight: 300; letter-spacing: .3em; text-transform: uppercase; }
+  .stats h3 { margin: 28px 0 8px; display: flex; align-items: center; gap: 10px; font: 11px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); font-weight: 400; }
+  .stats h3::after { content: ""; flex: 1; height: 1px; background: var(--trait); }
+  #statsFerme { position: absolute; right: 18px; top: 18px; border: 1px solid var(--trait); padding: 4px 10px; font: 12px var(--mono); }
+  #statsFerme:hover { border-color: var(--accent); color: var(--accent); }
+  .puces { display: flex; flex-wrap: wrap; gap: 6px; }
+  .puces button { padding: 5px 12px; border: 1px solid var(--trait); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+  .puces button[aria-pressed="true"] { color: var(--fond); background: var(--c, var(--fil)); border-color: var(--c, var(--fil)); }
+  .tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .tuiles div { border: 1px solid var(--trait); padding: 12px 14px; background: rgba(127, 214, 255, .03); }
+  .tuiles b { display: block; font: 26px var(--mono); color: var(--fil); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .tuiles span { font-size: 13px; color: var(--doux); }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 30px; margin-top: 10px; }
+  .barre { display: grid; grid-template-columns: 190px 1fr 86px; align-items: center; gap: 10px; font-size: 13.5px; padding: 3px 0; }
+  .barre span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .barre i { height: 8px; background: rgba(140, 200, 255, .08); }
+  .barre i b { display: block; height: 100%; }
+  .barre em { font: 11.5px var(--mono); font-style: normal; color: var(--doux); text-align: right; font-variant-numeric: tabular-nums; }
+  .lienP { color: var(--fil); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 700px) { .tuiles { grid-template-columns: 1fr 1fr; } .deux { grid-template-columns: 1fr; } }
+
+  .outils { position: absolute; right: 16px; top: 18px; z-index: 3; display: grid; gap: 6px; }
+  .outils button { width: 34px; height: 34px; border: 1px solid var(--trait); background: rgba(8, 14, 26, .7); font: 16px var(--mono); }
+  .outils button:hover { border-color: var(--accent); color: var(--accent); }
+  .legende { position: absolute; left: 22px; bottom: 62px; z-index: 3; display: grid; gap: 3px; text-align: left; justify-items: start; }
+  .legende > * { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; }
+  .legende > :not(button) { padding-left: 2px; }
+  .legende i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 7px 0 0; flex: none; }
+
+  .fil { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 0; padding: 10px 22px; overflow-x: auto; white-space: nowrap; background: linear-gradient(0deg, rgba(4, 6, 12, .95), rgba(4, 6, 12, 0)); scrollbar-width: none; }
+  .fil button { font: 12px var(--mono); letter-spacing: .06em; color: var(--doux); padding: 4px 2px; }
+  .fil button:hover { color: var(--texte); }
+  .fil button.ici { color: var(--fil); }
+  .fil span { color: var(--fil); opacity: .55; margin: 0 8px; }
+  .bulle { position: absolute; z-index: 4; pointer-events: none; padding: 5px 9px; background: rgba(6, 10, 20, .94); border: 1px solid var(--trait2); font-size: 13px; white-space: nowrap; display: none; }
+  .bulle small { display: block; font: 10px var(--mono); color: var(--doux); letter-spacing: .1em; }
+
+  .fiche { position: relative; border-left: 1px solid var(--trait); background: linear-gradient(180deg, rgba(10, 17, 32, .92), rgba(5, 8, 16, .96)); overflow-y: auto; padding: 26px 26px 60px; scrollbar-width: thin; scrollbar-color: var(--trait2) transparent; }
+  .fiche::before { content: ""; position: sticky; display: block; top: -26px; height: 2px; margin: -26px -26px 24px; background: linear-gradient(90deg, var(--fil), transparent 70%); }
+  .fiche h2 { margin: 6px 0 2px; font-size: 30px; line-height: 1.12; font-weight: 300; letter-spacing: .02em; text-wrap: balance; }
+  .fiche h2 b { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .ans { font: 20px var(--mono); color: var(--fil); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+  .preuve { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 3px 9px; border: 1px solid currentColor; font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .preuve.sur { color: #8ff0c4; } .preuve.fam { color: var(--vert); } .preuve.ded, .preuve.prob { color: var(--fil); } .preuve.ama { color: var(--alerte); } .preuve.vide { color: var(--doux); }
+  .notice { margin: 14px 0 0; color: #b9c8da; font-size: 14.5px; }
+  .fiche h3 { margin: 30px 0 12px; display: flex; align-items: center; gap: 10px; font: 11px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); font-weight: 400; }
+  .fiche h3::after { content: ""; flex: 1; height: 1px; background: var(--trait); }
+  .fiche h3 em { font-style: normal; color: var(--doux); }
+  dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; }
+  dt { font: 10.5px/2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
+  dd { margin: 0; }
+
+  .cellule { display: grid; gap: 0; }
+  .rang { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .noeud { position: relative; display: block; width: 100%; text-align: left; padding: 9px 11px; border: 1px solid var(--trait); background: rgba(127, 214, 255, .035); min-height: 58px; transition: border-color .15s, background .15s; }
+  button.noeud:hover { border-color: var(--accent); background: rgba(127, 214, 255, .1); }
+  .noeud small { display: block; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
+  .noeud b { display: block; font-weight: 500; font-size: 14.5px; line-height: 1.25; }
+  .noeud span { font: 11.5px var(--mono); color: var(--doux); }
+  .noeud.moi { border-color: var(--fil); background: rgba(255, 207, 107, .07); }
+  .noeud.moi::before, .noeud.moi::after { content: ""; position: absolute; width: 9px; height: 9px; border: 2px solid var(--fil); }
+  .noeud.moi::before { left: -2px; top: -2px; border-right: 0; border-bottom: 0; }
+  .noeud.moi::after { right: -2px; bottom: -2px; border-left: 0; border-top: 0; }
+  .noeud.vide { border-style: dashed; color: var(--doux); display: grid; align-content: center; }
+  .lien { height: 18px; position: relative; }
+  .lien::before { content: ""; position: absolute; left: 25%; right: 25%; top: 0; height: 9px; border: 1px solid var(--trait2); border-top: 0; }
+  .lien::after { content: ""; position: absolute; left: 50%; top: 9px; height: 9px; border-left: 1px solid var(--trait2); }
+  .lien.bas::before { display: none; } .lien.bas::after { top: 0; height: 18px; left: 25%; border-color: var(--fil); }
+  .fratrie { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .fratrie li { padding: 5px 10px; border-left: 2px solid var(--trait2); font-size: 14px; background: rgba(127, 214, 255, .03); }
+  .fratrie small { display: block; color: var(--doux); font-size: 12px; }
+
+  .pieces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .piece { display: block; text-align: left; border: 1px solid var(--trait); background: #02040a; padding: 0; overflow: hidden; }
+  .piece:hover { border-color: var(--fil); }
+  .piece img { display: block; width: 100%; height: 132px; object-fit: cover; filter: grayscale(.25) contrast(1.05) brightness(.9); transition: filter .2s, transform .4s; }
+  .piece:hover img { filter: none; transform: scale(1.04); }
+  .piece div { padding: 6px 9px 7px; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border-top: 1px solid var(--trait); }
+  .piece div b { color: var(--fil); font-weight: 400; }
+  details.dossier { margin-top: 14px; }
+  details.dossier summary { cursor: pointer; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--doux); padding: 6px 0; }
+  details.dossier summary:hover { color: var(--texte); }
+  .liste { display: grid; gap: 2px; margin-top: 6px; }
+  .liste button { text-align: left; font-size: 13px; padding: 4px 8px; border-left: 2px solid var(--trait); color: #b9c8da; }
+  .liste button:hover { border-color: var(--fil); color: var(--texte); }
+  .rien { color: var(--doux); font-size: 14px; }
+
+  .visionneuse { position: fixed; inset: 0; z-index: 20; background: rgba(2, 3, 7, .96); display: none; }
+  .visionneuse.ouverte { display: block; }
+  .visionneuse .cadre { position: absolute; inset: 54px 0 0; overflow: hidden; cursor: grab; touch-action: none; }
+  .visionneuse img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; }
+  .visionneuse header { position: absolute; left: 0; right: 0; top: 0; height: 54px; display: flex; align-items: center; gap: 14px; padding: 0 18px; border-bottom: 1px solid var(--trait); }
+  .visionneuse header div { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .visionneuse header b { color: var(--fil); font-weight: 400; }
+  .visionneuse header button, .visionneuse header a { border: 1px solid var(--trait); padding: 5px 11px; font: 12px var(--mono); color: var(--texte); text-decoration: none; white-space: nowrap; }
+  .visionneuse header button:hover, .visionneuse header a:hover { border-color: var(--accent); color: var(--accent); }
+
+  .amorce { position: fixed; inset: 0; z-index: 30; background: var(--fond); display: grid; place-content: center; gap: 6px; transition: opacity .7s; }
+  .amorce p { margin: 0; opacity: 0; animation: ligne .35s forwards; }
+  .amorce p:nth-child(2) { animation-delay: .35s; } .amorce p:nth-child(3) { animation-delay: .7s; } .amorce p:nth-child(4) { animation-delay: 1.05s; color: var(--fil); }
+  @keyframes ligne { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 900px) {
+    body { overflow: auto; } .app { grid-template-columns: 1fr; height: auto; }
+    .scene { height: 62vh; } .fiche { border-left: 0; border-top: 1px solid var(--trait); overflow: visible; }
+    .legende { display: none; } .tete h1 { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .amorce { display: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="amorce mono" id="amorce"><p>Ouverture de la mémoire</p><p id="am2"></p><p id="am3"></p><p>Sujet : __SUJET__</p></div>
+<div class="app">
+  <div class="scene" id="scene" data-onglet="ciel">
+    <canvas id="ciel" aria-label="Constellation des ancêtres de __PRENOM__"></canvas>
+    <canvas id="carte" aria-label="Carte des naissances"></canvas>
+    <div class="tete">
+      <h1><b id="titre">__PRENOM__</b></h1>
+      <div class="mono" id="bilan"></div>
+      <div class="onglets"><button data-o="ciel" aria-pressed="true">Constellation</button><button data-o="carte" aria-pressed="false">Territoires</button></div>
+      <button id="statsBtn">Statistiques</button>
+      <div class="cherche"><input id="q" type="search" placeholder="chercher un ancêtre" autocomplete="off" aria-label="Chercher un ancêtre"><div class="resultats" id="res"></div></div>
+    </div>
+    <div class="outils"><button id="zp" title="Zoom avant" aria-label="Zoom avant">+</button><button id="zm" title="Zoom arrière" aria-label="Zoom arrière">−</button><button id="zo" title="Vue d'ensemble" aria-label="Vue d'ensemble">◎</button></div>
+    <div class="legende mono">
+      __LEGENDE__
+      <span>le fil suivi<i style="background:var(--fil)"></i></span><span>non relu sur acte<i style="border:1px solid var(--doux)"></i></span>
+    </div>
+    <div class="bulle" id="bulle"></div>
+    <div id="lieu"></div>
+    <div class="temps"><button id="joue" title="Dérouler le temps" aria-label="Dérouler le temps">▶</button><input id="an" type="range" step="1" aria-label="Année"><output id="anTxt"></output></div>
+    <nav class="fil" id="fil" aria-label="Le fil depuis __PRENOM__"></nav>
+  </div>
+  <aside class="fiche" id="fiche" aria-live="polite"></aside>
+</div>
+<div class="visionneuse" id="vis" role="dialog" aria-label="Pièce">
+  <header><div id="visTitre"></div><button id="visPrec">← précédente</button><button id="visSuiv">suivante →</button><a id="visLien" target="_blank" rel="noopener">original ↗</a><button id="visFerme">fermer ✕</button></header>
+  <div class="cadre" id="visCadre"><img id="visImg" alt=""></div>
+</div>
+
+<div class="stats" id="stats" role="dialog" aria-label="Statistiques"><section><button id="statsFerme">fermer ✕</button><h2>Statistiques</h2><div id="statsCorps"></div></section></div>
+
+<script>
+const D = __DONNEES__, P = D.P;
+const gen = n => Math.floor(Math.log2(n)) + 1;
+const canon = n => { for (let k = 0; n >> k > 1; k++) { const a = n >> k, p = D.IMPLEXES[a & ~1]; if (p) return canon(((p + (a & 1)) << k) + (n & ((1 << k) - 1))); } return n; };
+const pers = n => P[n] || P[canon(n)];
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plat = t => t.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const LIB = { sur: 'lien prouvé sur pièce', ded: 'lien déduit', prob: 'lien probable', ama: 'arbre amateur, non relu sur acte', vide: 'à compléter', fam: 'connu en famille' };
+const decoupe = nom => {
+  const m = nom.replace(/\s*\[\?\]/g, '').replace(/\s*\(.*?\)/g, '').trim().split(' ');
+  let i = m.length - 1;
+  while (i > 1 && /^(de|du|des|le|la|les)$/i.test(m[i - 1])) i--;
+  return m.length < 2 || false ? { prenom: nom, nom: '' } : { prenom: m.slice(0, i).join(' '), nom: m.slice(i).join(' ') };
+};
+const court = p => { const d = decoupe(p.nom); return d.nom && !p.vide ? d.prenom.split(' ')[0] + ' ' + d.nom.toUpperCase() : p.nom; };
+const ans = p => { const a = p.an || {}; return a.vivant ? (a.n ? String(a.n) : '') : a.n || a.d ? `${a.n || '?'} – ${a.d || '?'}` : ''; };
+const role = n => {
+  const g = gen(n), f = n % 2;
+  if (n === 1) return 'point de départ';
+  if (g === 2) return f ? 'mère' : 'père';
+  if (g === 3) return f ? 'grand-mère' : 'grand-père';
+  if (g === 4) return f ? 'arrière-grand-mère' : 'arrière-grand-père';
+  return `${f ? 'aïeule' : 'aïeul'}, ${g - 1} générations avant ${D.prenom}`;
+};
+
+// --- la constellation ---
+const tous = Object.values(P).sort((a, b) => a.s - b.s);
+const GMAX = Math.max(...tous.map(p => gen(p.s)));
+const rayon = g => g === 1 ? 0 : 92 * (g - 1) ** 0.92;
+const angle = n => {
+  const g = gen(n); if (g === 1) return 0;
+  const demi = 2 ** (g - 2), i = n - 2 ** (g - 1);
+  return (i < demi ? 5 + (i + .5) / demi * 170 : 185 + (i - demi + .5) / demi * 170) * Math.PI / 180;
+};
+const XY = {};
+tous.forEach(p => { const r = rayon(gen(p.s)), a = angle(p.s); XY[p.s] = [-r * Math.sin(a), r * Math.cos(a)]; });
+const medianes = {};
+for (let g = 2; g <= GMAX; g++) { const v = tous.filter(p => gen(p.s) === g && p.an && p.an.n && !p.vide).map(p => p.an.n).sort(); if (v.length) medianes[g] = v[v.length >> 1]; }
+
+const cv = document.getElementById('ciel'), ctx = cv.getContext('2d'), scene = document.getElementById('scene');
+let W = 0, H = 0, dpr = 1, vue = { k: 1, x: 0, y: 0 }, cible = null, F = 1, survol = 0;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const COUL = { ...Object.fromEntries(D.lignees.map(l => [l.s, css('--l' + l.s)])), fil: css('--fil'), doux: css('--doux'), texte: css('--texte') };
+const kFit = () => Math.min(W, H) / 2 / (rayon(GMAX) + 30);
+const taille = () => { dpr = window.devicePixelRatio || 1; W = scene.clientWidth; H = scene.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+const ecran = n => [W / 2 + (XY[n][0] + vue.x) * vue.k, H / 2 + (XY[n][1] + vue.y) * vue.k];
+const chaine = n => { const c = []; for (let k = n; k >= 1; k >>= 1) c.push(P[k] ? k : canon(k)); return c.filter(k => P[k]); };
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function dessine(t) {
+  if (window.ONGLET === 'carte') return requestAnimationFrame(dessine);
+  if (cible) {
+    for (const c of ['k', 'x', 'y']) vue[c] += (cible[c] - vue[c]) * .14;
+    if (Math.abs(cible.k - vue.k) < .001 * vue.k && Math.hypot(cible.x - vue.x, cible.y - vue.y) < .3) { vue = cible; cible = null; }
+  }
+  const k = vue.k, px = 1 / k;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (W / 2 + vue.x * k), dpr * (H / 2 + vue.y * k));
+  // anneaux des générations
+  ctx.lineWidth = px; ctx.font = `${10 * px}px ${css('--mono')}`; ctx.textAlign = 'center';
+  for (let g = 2; g <= GMAX; g++) {
+    ctx.strokeStyle = 'rgba(140,200,255,.07)'; ctx.beginPath(); ctx.arc(0, 0, rayon(g), 0, 7); ctx.stroke();
+    if (medianes[g] && (rayon(g) - rayon(g - 1)) * k > 16) { ctx.fillStyle = 'rgba(130,150,173,.55)'; ctx.fillText(`G${g}`, 0, -rayon(g) + 13 * px); if (g > 2) ctx.fillText(medianes[g], 0, rayon(g) - 4 * px); }
+  }
+  // liens et points, par famille de style
+  for (const [cote, flou] of [0, 1].flatMap(flou => D.lignees.map(l => [String(l.s), flou]))) {
+    const att = window.LIGNEE && window.LIGNEE !== cote ? .16 : 1;   // lignée choisie dans la légende : les autres s'estompent
+    ctx.strokeStyle = COUL[cote]; ctx.globalAlpha = (flou ? .1 : .28) * att; ctx.lineWidth = (flou ? .6 : .9) * Math.min(Math.max(px, .55), 1.8 * px); ctx.beginPath();
+    for (const p of tous) { if (p.vide || p.cote !== cote || (p.st === 'ama') != flou) continue; const e = XY[p.s >> 1] || XY[canon(p.s >> 1)], m = XY[p.s]; if (!e) continue; ctx.moveTo(m[0], m[1]); ctx.lineTo(e[0], e[1]); }
+    ctx.stroke();
+    ctx.beginPath(); ctx.fillStyle = COUL[cote]; ctx.globalAlpha = (flou ? .3 : .9) * att;
+    for (const p of tous) { if (p.vide || p.cote !== cote || (p.st === 'ama') != flou) continue; const m = XY[p.s], g = gen(p.s), r = Math.max(1.3 * px, Math.min(g < 6 ? 3.4 : g < 10 ? 2.3 : 1.6, 4.5 * px)); ctx.moveTo(m[0] + r, m[1]); ctx.arc(m[0], m[1], r, 0, 7); }
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // les cases à compléter
+  ctx.setLineDash([3 * px, 4 * px]); ctx.strokeStyle = COUL.doux; ctx.lineWidth = px;
+  for (const p of tous) if (p.vide) { const e = XY[p.s >> 1], m = XY[p.s]; ctx.beginPath(); ctx.moveTo(...e); ctx.lineTo(...m); ctx.stroke(); ctx.beginPath(); ctx.arc(...m, 4, 0, 7); ctx.stroke(); }
+  ctx.setLineDash([]);
+  // le fil
+  const ch = chaine(F);
+  ctx.strokeStyle = COUL.fil; ctx.lineWidth = Math.min(Math.max(2 * px, 1.4), 3 * px); ctx.shadowColor = COUL.fil; ctx.shadowBlur = 14 * dpr; ctx.lineJoin = 'round';
+  ctx.beginPath(); ch.forEach((n, i) => i ? ctx.lineTo(...XY[n]) : ctx.moveTo(...XY[n])); ctx.stroke();
+  ctx.fillStyle = COUL.fil; ctx.beginPath(); ch.forEach(n => { ctx.moveTo(XY[n][0] + 3.6, XY[n][1]); ctx.arc(...XY[n], Math.max(3 * px, Math.min(3.6, 6 * px)), 0, 7); }); ctx.fill();
+  // impulsions qui remontent de la personne de départ vers l'ancêtre
+  if (!calme && ch.length > 1) {
+    const mont = ch.slice().reverse(), seg = mont.length - 1;
+    for (const d of [0, .5]) {
+      const u = ((t / (900 + seg * 260) + d) % 1) * seg, i = Math.min(seg - 1, Math.floor(u)), f = u - i, a = XY[mont[i]], b = XY[mont[i + 1]];
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 2.6 * px + 1, 0, 7); ctx.fill();
+    }
+  }
+  ctx.shadowBlur = 0;
+  // parents de la personne suivie
+  const par = [2 * F, 2 * F + 1].map(pers).filter(Boolean);
+  ctx.strokeStyle = '#fff'; ctx.globalAlpha = .7; ctx.lineWidth = px; ctx.setLineDash([2 * px, 3 * px]); ctx.beginPath();
+  par.forEach(p => { ctx.moveTo(...XY[F]); ctx.lineTo(...XY[p.s]); }); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+  // viseur
+  const [fx, fy] = XY[F], rv = 11 * px, rot = calme ? 0 : t / 1400;
+  ctx.strokeStyle = COUL.fil; ctx.lineWidth = 1.5 * px;
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(fx, fy, rv, rot + i * Math.PI / 2 + .25, rot + (i + 1) * Math.PI / 2 - .25); ctx.stroke(); }
+  if (survol && survol !== F) { ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(...XY[survol], 7 * px, 0, 7); ctx.stroke(); }
+  // noms : la personne suivie, ses parents, puis le fil tant qu'il reste de la place
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.font = `13px ${css('--ui')}`; ctx.lineJoin = 'round';
+  const poses = [];
+  const nomme = (n, coul, texte) => {
+    // à gauche du centre le nom s'écrit vers la gauche, à droite vers la droite ; celui du centre passe dessous, ses parents étant à sa hauteur
+    const [x, y] = ecran(n), x1 = ecran(1)[0], bas = n === 1, gauche = x < x1 - 1, cote = bas ? 0 : gauche ? -1 : 1;
+    const ax = bas ? x : x + (gauche ? -17 : 17), ay = bas ? y + 30 : y + 4;
+    if (x < -50 || x > W + 50 || y < 0 || y > H || poses.some(q => q[2] === cote && Math.abs(q[1] - ay) < 15 && Math.abs(q[0] - ax) < 120)) return;
+    poses.push([ax, ay, cote]);
+    ctx.textAlign = bas ? 'center' : gauche ? 'right' : 'left';
+    ctx.strokeStyle = 'rgba(4,6,12,.9)'; ctx.lineWidth = 4; ctx.strokeText(texte, ax, ay);
+    ctx.fillStyle = coul; ctx.fillText(texte, ax, ay);
+  };
+  nomme(F, COUL.fil, court(P[F]));
+  par.forEach(p => nomme(p.s, p.vide ? COUL.doux : '#fff', court(p)));
+  if (F !== 1) nomme(1, COUL.fil, D.prenom);
+  if (vue.k > kFit() * .9) for (const p of tous) if (p.vide) nomme(p.s, COUL.doux, p.nom);
+  ch.slice(1, -1).forEach(n => nomme(n, 'rgba(255,207,107,.8)', court(P[n])));
+  // zoom serré : quand peu de points restent à l'écran, tous sont nommés
+  const vus = tous.filter(p => { if (p.vide || p.s === 1) return false; const [x, y] = ecran(p.s); return x > 0 && x < W && y > 0 && y < H; });
+  if (vus.length <= 90) vus.forEach(p => nomme(p.s, p.st === 'ama' ? 'rgba(170,185,205,.7)' : 'rgba(225,235,250,.9)', court(p)));
+  requestAnimationFrame(dessine);
+}
+
+// --- navigation dans la constellation ---
+const pres = (x, y) => { let m = 0, dm = 14; for (const p of tous) { const [a, b] = ecran(p.s), d = Math.hypot(a - x, b - y); if (d < dm) { dm = d; m = p.s; } } return m; };
+const bulle = document.getElementById('bulle');
+let glisse = null;
+cv.addEventListener('pointerdown', e => { glisse = { x: e.clientX, y: e.clientY, vx: vue.x, vy: vue.y, bouge: 0 }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  if (glisse) {
+    glisse.bouge = Math.max(glisse.bouge, Math.hypot(e.clientX - glisse.x, e.clientY - glisse.y));
+    if (glisse.bouge > 4) { cible = null; vue.x = glisse.vx + (e.clientX - glisse.x) / vue.k; vue.y = glisse.vy + (e.clientY - glisse.y) / vue.k; bulle.style.display = 'none'; return; }
+  }
+  survol = pres(x, y); cv.classList.toggle('main', !!survol);
+  if (survol) { const p = P[survol]; bulle.innerHTML = `${esc(p.nom)}<small>G${gen(p.s)}${ans(p) ? ' · ' + ans(p) : ''}</small>`; bulle.style.display = 'block'; bulle.style.left = Math.min(x + 16, W - 240) + 'px'; bulle.style.top = (y + 14) + 'px'; }
+  else bulle.style.display = 'none';
+});
+cv.addEventListener('pointerup', e => { const g = glisse; glisse = null; if (g && g.bouge <= 4) { const r = cv.getBoundingClientRect(), n = pres(e.clientX - r.left, e.clientY - r.top); if (n) suivre(n); } });
+cv.addEventListener('pointerleave', () => { survol = 0; bulle.style.display = 'none'; });
+const zoom = (f, x = W / 2, y = H / 2) => {
+  const k = Math.min(160, Math.max(kFit() * .7, vue.k * f)), wx = (x - W / 2) / vue.k - vue.x, wy = (y - H / 2) / vue.k - vue.y;
+  cible = null; vue = { k, x: (x - W / 2) / k - wx, y: (y - H / 2) / k - wy };
+};
+cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+document.getElementById('zp').onclick = () => zoom(1.5);
+document.getElementById('zm').onclick = () => zoom(1 / 1.5);
+document.getElementById('zo').onclick = () => { cible = { k: kFit(), x: 0, y: 0 }; };
+
+// --- la fiche ---
+const fiche = document.getElementById('fiche'), fil = document.getElementById('fil');
+const noeud = (p, etiquette, moi) => p
+  ? `<button class="noeud${moi ? ' moi' : ''}${p.vide ? ' vide' : ''}" data-s="${p.s}"><small>${esc(etiquette)}</small><b>${esc(p.nom)}</b><span>${esc(p.vide ? 'à compléter' : ans(p))}</span></button>`
+  : `<div class="noeud vide"><small>${esc(etiquette)}</small><span>inconnu à ce jour</span></div>`;
+const vignettes = l => `<div class="pieces">${l.map((x, i) => `<button class="piece" data-i="${i}"><img loading="lazy" src="${encodeURI('../' + x.f)}" alt="${esc(x.lib)} ${x.an || ''}"><div>${esc(x.lib)} <b>${x.an || ''}</b></div></button>`).join('')}</div>`;
+
+function montreFiche() {
+  const p = P[F], g = gen(F), d = p.vide ? { prenom: p.nom, nom: '' } : decoupe(p.nom);
+  const pere = pers(2 * F), mere = pers(2 * F + 1), conj = F > 1 ? pers(F ^ 1) : null, enf = F > 1 ? pers(F >> 1) : null;
+  const pieces = p.pieces || [], dossier = p.dos ? D.DOSSIERS[p.dos] : [];
+  const actesEnfant = enf && F > 3 && !(enf.an && enf.an.vivant) ? (enf.pieces || []).filter(x => x.g === 'naissance' || x.g === 'mariage') : [];
+  let h = `<div class="mono">Génération ${g} · Sosa ${F} · ${esc(role(F))}</div>
+    <h2>${esc(d.prenom)} <b>${esc(d.nom)}</b></h2>
+    ${ans(p) ? `<div class="ans">${esc(ans(p))}</div>` : ''}
+    ${F > 1 ? `<div class="preuve ${p.st}">● ${esc(LIB[p.st] || '')}</div>` : ''}`;
+  if (p.vide) h += `<p class="notice">Case à compléter : cette personne porte le numéro Sosa ${F}. Son nom, une date et un lieu de naissance suffisent pour ouvrir la branche.</p>`;
+  else if (F === 1) h += `<p class="notice">${esc(D.accroche)}</p>`;
+  else if (p.txt && !(p.an && p.an.vivant)) h += `<p class="notice">${esc(p.txt)}</p>`;
+  const dl = [];
+  for (const [k, v] of p.faits || []) dl.push([k, esc(v)]);
+  if (p.met) dl.push(['Métier', esc(p.met)]);
+  if (p.trouve) dl.push(['Origine', 'enfant trouvé : la lignée s\'arrête ici']);
+  if (p.pereInconnu) dl.push(['Père', 'non nommé dans les actes']);
+  if (p.mereInconnue) dl.push(['Mère', 'non nommée dans les actes']);
+  if (dl.length) h += `<dl>${dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+
+  h += `<h3>Cellule familiale</h3><div class="cellule">`;
+  if (!p.vide) h += `<div class="rang">${noeud(pere, 'père')}${noeud(mere, 'mère')}</div><div class="lien"></div>`;
+  h += `<div class="rang">${noeud(p, role(F), 1)}${F > 1 ? noeud(conj, F % 2 ? 'avec' : 'avec') : '<div></div>'}</div>`;
+  if (enf) h += `<div class="lien bas"></div><div class="rang">${noeud(enf, `leur enfant, vers ${D.prenom}`)}<div></div></div>`;
+  h += `</div>`;
+
+  if (p.fr) h += `<h3>Frères et sœurs <em>${p.fr.length}</em></h3><ul class="fratrie">${p.fr.map(f => `<li>${esc(f.t)}${f.src ? `<small>${esc(f.src)}</small>` : ''}</li>`).join('')}</ul>`;
+  else if (!p.vide && F > 1) h += `<h3>Frères et sœurs</h3><p class="rien">Aucun relevé à ce jour.</p>`;
+
+  if (!p.vide && F > 3) {
+    h += `<h3>Pièces d'archives <em>${pieces.length}</em></h3>`;
+    h += pieces.length ? vignettes(pieces) : `<p class="rien">${p.an && p.an.vivant ? 'Personne vivante : aucune pièce affichée.' : 'Aucune image rattachée à cette personne.'}</p>`;
+    if (actesEnfant.length) h += `<h3>Actes de son enfant <em>${actesEnfant.length}</em></h3><p class="rien">${esc(enf.nom)} : c'est dans ses actes que ${F % 2 ? 'sa mère' : 'son père'} est nommé${F % 2 ? 'e' : ''}.</p>` + vignettes(actesEnfant).replace(/data-i=/g, 'data-e=');
+    if (dossier.length) h += `<details class="dossier"><summary>Autres pièces du dossier ${esc(decoupe(p.nom).nom)} · ${dossier.length}</summary><div class="liste">${dossier.map((x, i) => `<button data-j="${i}">${x.an || ''} · ${esc(x.lib)} · ${esc(x.f.split('/').pop().replace(/\.\w+$/, '').replace(/^\d{4}(-\d{4})?_[a-zA-Z-]+_(sn_|\d+_)?/, '').replace(/_/g, ' '))}</button>`).join('')}</div></details>`;
+  }
+  if (p.sources) h += `<h3>Sources <em>${p.sources.length}</em></h3><ul class="fratrie">${p.sources.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  fiche.innerHTML = h; fiche.scrollTop = 0;
+  fiche.querySelectorAll('button[data-s]').forEach(b => b.onclick = () => suivre(+b.dataset.s));
+  fiche.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => ouvre(pieces, +b.dataset.i));
+  fiche.querySelectorAll('button[data-j]').forEach(b => b.onclick = () => ouvre(dossier, +b.dataset.j));
+  fiche.querySelectorAll('button[data-e]').forEach(b => b.onclick = () => ouvre(actesEnfant, +b.dataset.e));
+  const ch = chaine(F).reverse();
+  fil.innerHTML = ch.map((n, i) => `${i ? '<span>›</span>' : ''}<button data-s="${n}" class="${n === F ? 'ici' : ''}">${esc(court(P[n]))}</button>`).join('');
+  fil.querySelectorAll('button').forEach(b => b.onclick = () => suivre(+b.dataset.s));
+  fil.scrollLeft = fil.scrollWidth;
+}
+
+function suivre(n, sansVue) {
+  if (!P[n]) n = canon(n);
+  if (!P[n]) return;
+  F = n; montreFiche();
+  history.replaceState(null, '', '#' + n);
+  if (sansVue) return;
+  const [x, y] = ecran(n), m = 90;
+  if (x < m || x > W - m || y < m || y > H - m || vue.k > kFit() * 1.6) cible = { k: vue.k, x: -XY[n][0], y: -XY[n][1] };
+}
+
+// --- recherche ---
+const q = document.getElementById('q'), res = document.getElementById('res');
+const index = tous.filter(p => !p.vide).map(p => [plat(p.nom), p]);
+q.addEventListener('input', () => {
+  const t = plat(q.value.trim()).split(/\s+/).filter(Boolean);
+  const l = t.length ? index.filter(([n]) => t.every(m => n.includes(m))).slice(0, 40) : [];
+  res.style.display = l.length ? 'block' : 'none';
+  res.innerHTML = l.map(([, p]) => `<button data-s="${p.s}"><span>${esc(p.nom)}</span><small>G${gen(p.s)} ${esc(ans(p))}</small></button>`).join('');
+  res.querySelectorAll('button').forEach(b => b.onclick = () => { suivre(+b.dataset.s); res.style.display = 'none'; q.value = ''; });
+});
+q.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = res.querySelector('button'); if (b) b.click(); } if (e.key === 'Escape') { q.value = ''; res.style.display = 'none'; q.blur(); } });
+document.addEventListener('click', e => { if (!e.target.closest('.cherche')) res.style.display = 'none'; });
+
+// --- visionneuse ---
+const vis = document.getElementById('vis'), img = document.getElementById('visImg'), cadre = document.getElementById('visCadre');
+let lot = [], num = 0, iv = { k: 1, x: 0, y: 0 };
+const pose = () => { img.style.transform = `translate(${iv.x}px, ${iv.y}px) scale(${iv.k})`; };
+const ajuste = () => { const w = cadre.clientWidth, h = cadre.clientHeight, k = Math.min(w / img.naturalWidth, h / img.naturalHeight, 1.5); iv = { k, x: (w - img.naturalWidth * k) / 2, y: (h - img.naturalHeight * k) / 2 }; pose(); };
+img.onload = ajuste;
+function ouvre(l, i) {
+  lot = l; num = (i + l.length) % l.length; const x = lot[num];
+  document.getElementById('visTitre').innerHTML = `<b>${esc(x.lib)} ${x.an || ''}</b> · ${esc(x.f.split('/').pop())} <span class="mono">${num + 1}/${lot.length}</span>`;
+  document.getElementById('visLien').href = encodeURI('../' + x.f);
+  img.style.transform = 'scale(0)'; img.src = encodeURI('../' + x.f); vis.classList.add('ouverte');
+  document.getElementById('visPrec').style.visibility = document.getElementById('visSuiv').style.visibility = lot.length > 1 ? 'visible' : 'hidden';
+}
+const ferme = () => { vis.classList.remove('ouverte'); img.removeAttribute('src'); };
+document.getElementById('visFerme').onclick = ferme;
+document.getElementById('visPrec').onclick = () => ouvre(lot, num - 1);
+document.getElementById('visSuiv').onclick = () => ouvre(lot, num + 1);
+cadre.addEventListener('wheel', e => { e.preventDefault(); const r = cadre.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, k = Math.min(8, Math.max(.05, iv.k * Math.exp(-e.deltaY * .002))); iv = { k, x: x - (x - iv.x) * k / iv.k, y: y - (y - iv.y) * k / iv.k }; pose(); }, { passive: false });
+let tire = null;
+cadre.addEventListener('pointerdown', e => { tire = { x: e.clientX - iv.x, y: e.clientY - iv.y }; cadre.setPointerCapture(e.pointerId); });
+cadre.addEventListener('pointermove', e => { if (tire) { iv.x = e.clientX - tire.x; iv.y = e.clientY - tire.y; pose(); } });
+cadre.addEventListener('pointerup', () => { tire = null; });
+cadre.addEventListener('dblclick', ajuste);
+
+document.addEventListener('keydown', e => {
+  if (vis.classList.contains('ouverte')) { if (e.key === 'Escape') ferme(); if (e.key === 'ArrowLeft') ouvre(lot, num - 1); if (e.key === 'ArrowRight') ouvre(lot, num + 1); return; }
+  if (e.target === q) return;
+  const va = n => { if (pers(n)) { suivre(n); e.preventDefault(); } };
+  if (e.key === 'ArrowLeft') va(2 * F); if (e.key === 'ArrowRight') va(2 * F + 1); if (e.key === 'ArrowDown' && F > 1) va(F >> 1); if (e.key === 'ArrowUp') va(2 * F);
+});
+
+// --- démarrage ---
+const anMin = Math.min(...tous.filter(p => (p.st === 'sur' || p.st === 'fam') && p.an && p.an.n).map(p => p.an.n));
+const nb = tous.filter(p => p.s > 1 && !p.vide).length;
+const gVues = Math.max(...tous.filter(p => !p.vide).map(p => gen(p.s)));
+if (D.prenom.length > 8) document.getElementById('titre').style.fontSize = '17px';
+document.getElementById('bilan').textContent = `${nb.toLocaleString('fr-FR')} ancêtre${nb > 1 ? 's' : ''} · ${gVues} génération${gVues > 1 ? 's' : ''}${isFinite(anMin) ? ' · depuis ' + anMin : ''}`;
+document.getElementById('am2').textContent = `${nb.toLocaleString('fr-FR')} ancêtres retrouvés`;
+document.getElementById('am3').textContent = `${gVues} génération${gVues > 1 ? 's' : ''} · ${tous.filter(p => p.pieces).length} vies documentées`;
+taille(); vue = { k: kFit(), x: 0, y: 0 };
+addEventListener('resize', () => { const f = vue.k / kFit(); taille(); vue.k = kFit() * f; });
+suivre(+location.hash.slice(1) || 1, true);
+requestAnimationFrame(dessine);
+const am = document.getElementById('amorce');
+const finAmorce = () => { am.style.opacity = 0; setTimeout(() => am.remove(), 700); };
+setTimeout(finAmorce, 2100); am.onclick = finAmorce;
+</script>
+<script>
+__CARTE__</script>
+<script>
+__STATS__</script>
+</body>
+</html>

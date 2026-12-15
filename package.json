@@ -1,0 +1,15 @@
+{
+  "name": "genealogic",
+  "version": "0.1.0",
+  "description": "Remonter son ascendance sur pièces avec un agent IA, puis en tirer une affiche et un site",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node tests/outils.test.mjs",
+    "controle": "node outils/controle.mjs",
+    "etat": "node outils/etat.mjs",
+    "trous": "node outils/trous.mjs",
+    "valider": "node outils/valider.mjs"
+  }
+}

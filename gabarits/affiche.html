@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>__TITRE__ · affiche</title>
+<style>
+  /* cotes sur une feuille de 400 mm de large, agrandie ensuite au format choisi (--zoom) */
+  @page { size: __PAGE__; margin: 0; }
+  :root { --papier: #f6f0e4; --encre: #2b2620; --centre: #e9dcc3; --or: #d6a526; --gris: #786e60; --filet: #d6c9b1; --vide: #ece5d6;
+    __TEINTES__ }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e4ddcf; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: var(--encre); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { __COTES__ margin: 10mm auto; background: var(--papier); overflow: hidden; box-shadow: 0 4px 30px rgba(60,45,20,.18); }
+  .feuille { width: 400mm; height: __HAUTEUR__; zoom: __ZOOM__; position: relative; overflow: hidden; padding: 22mm 24mm 18mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .feuille.haute { padding: 29mm 24mm 22mm; }
+  .feuille::before { content: ""; position: absolute; inset: 11mm; border: .5mm solid var(--filet); pointer-events: none; }
+  .feuille::after { content: ""; position: absolute; inset: 13mm; border: .25mm solid var(--filet); pointer-events: none; }
+  header { text-align: center; }
+  .sur-titre { font-size: 12pt; letter-spacing: .35em; text-transform: uppercase; color: var(--gris); margin: 0; }
+  h1 { font-size: 48pt; font-weight: normal; margin: 3mm 0 2mm; letter-spacing: .01em; white-space: nowrap; }
+  .haute h1 { margin: 5mm 0 4mm; }
+  .sous-titre { font-size: 15pt; font-style: italic; color: var(--gris); margin: 0; }
+  .eventail { margin: 0 14mm; }
+  .haute .eventail { margin: 0 2mm; }
+  .eventail svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .lignees { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 6mm; text-align: center; }
+  .lignees div { font-size: 11pt; color: var(--gris); }
+  .lignees b { display: block; font-size: 15pt; font-weight: normal; color: var(--encre); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1mm; }
+  .lignees b::before { content: ""; display: inline-block; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--c); margin-right: 2.5mm; vertical-align: .3mm; }
+  .bas { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10mm; align-items: center; border-top: .3mm solid var(--filet); padding-top: 6mm; }
+  .haute .bas { padding-top: 10mm; }
+  .bas svg { width: 100%; height: 128mm; display: block; }
+  .bas h2 { font-size: 15pt; font-weight: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--gris); margin: 0 0 4mm; }
+  .terre { text-align: center; }
+  .terre .n { font-size: 52pt; line-height: 1; margin-top: 5mm; }
+  .terre .l { font-size: 15pt; line-height: 1.4; color: var(--gris); margin-top: 2mm; font-style: italic; }
+  .aieul { margin: 6mm 4mm 0; padding-top: 5mm; border-top: .3mm solid var(--filet); }
+  .aieul h3 { font-size: 10.5pt; line-height: 1.5; font-weight: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); margin: 0 0 3mm; }
+  .aieul b { display: block; font-size: 30pt; line-height: 1.2; font-weight: normal; }
+  .aieul b::before { content: ""; display: inline-block; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--p); margin-right: 3mm; vertical-align: 1.6mm; }
+  .aieul i { display: block; font-size: 13pt; color: var(--gris); margin-top: 1.5mm; }
+  .aieul sup { font-size: .65em; line-height: 0; }
+  .aieul p { font-size: 13.5pt; line-height: 1.45; margin: 3mm 0 0; text-wrap: balance; }
+  /* consignes à l'écran pour ce qui reste à remplir : elles ne s'impriment pas */
+  .a-completer { font: 11pt/1.5 system-ui, sans-serif; color: #a0522d; border: .3mm dashed currentColor; padding: 3mm 4mm; margin-top: 4mm; }
+  @media print { html, body { background: var(--papier); } .page { margin: 0; box-shadow: none; } .a-completer { display: none; } }
+</style>
+</head>
+<body>
+<div class="page"><div class="feuille __CLASSE__">
+  <header>
+    <p class="sur-titre">Arbre d'ascendance</p>
+    <h1 id="titre">__TITRE__</h1>
+    <p class="sous-titre">__SOUSTITRE__</p>
+  </header>
+  <div class="eventail"><svg id="eventail" role="img" aria-label="Éventail d'ascendance"></svg></div>
+  <div class="lignees">__LIGNEES__</div>
+  <div class="bas">
+    <div><h2>Les terres de chaque lignée</h2><svg id="carte" role="img" aria-label="Communes de naissance par lignée"></svg></div>
+    <div class="terre">__DROITE__</div>
+  </div>
+</div></div>
+<script>
+const D = __DONNEES__;
+__EVENTAIL__
+__HEXAGONES__
+dessinerEventail(document.getElementById('eventail'), D);
+carteHexagones(document.getElementById('carte'), D.carte);
+// un titre long se réduit pour tenir sur une ligne
+const h1 = document.getElementById('titre'), place = h1.parentElement.clientWidth;
+if (h1.scrollWidth > place) h1.style.fontSize = 48 * place / h1.scrollWidth * .98 + 'pt';
+</script>
+</body>
+</html>

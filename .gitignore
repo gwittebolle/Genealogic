@@ -1,0 +1,28 @@
+# Les données de l'utilisateur ne sortent jamais de sa machine.
+mes-donnees/
+mes-donnees-*/
+exemple/sauvegardes/
+# Pages produites : elles se refont par « node outils/site.mjs » et « node outils/affiche.mjs ».
+exemple/site/
+exemple/affiche/
+exemple/fonds/
+
+# Pièces d'archives : jamais dans le dépôt, même dans un autre dossier.
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.ged
+
+node_modules/
+dist/
+.env*
+*.log
+*.pdf
+*.xlsx
+*.docx
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/settings.local.json
+CLAUDE.local.md

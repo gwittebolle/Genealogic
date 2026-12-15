@@ -1,0 +1,48 @@
+{
+  "titre": "",
+  "lignees": {
+    "4": {
+      "nom": "",
+      "couleur": "#8a4b2a",
+      "couleur_site": "#7fd6ff"
+    },
+    "5": {
+      "nom": "",
+      "couleur": "#3f5a3c",
+      "couleur_site": "#c7a6ff"
+    },
+    "6": {
+      "nom": "",
+      "couleur": "#45586b",
+      "couleur_site": "#7ff0c8"
+    },
+    "7": {
+      "nom": "",
+      "couleur": "#8b9a7a",
+      "couleur_site": "#ff9ec7"
+    }
+  },
+  "lieu_reference": {
+    "commune": "",
+    "dep": "",
+    "rayon_km": 10
+  },
+  "ancetre_raconte": {
+    "sosa": null,
+    "details": "",
+    "texte": "Ancêtre inventée pour la démonstration : ici, une ou deux phrases sur sa vie, tirées d'un acte."
+  },
+  "conjoint": {
+    "nom": "",
+    "annee": null,
+    "lien": ""
+  },
+  "descendants": [],
+  "affiche": {
+    "format": "50x70",
+    "fond_perdu_mm": 3,
+    "carte": {
+      "largeur_km": null
+    }
+  }
+}
