@@ -14,6 +14,7 @@ Ces règles valent pour l'utilisateur comme pour les agents. Elles ne se négoci
 
 ## Preuve
 - Un lien ne monte qu'avec une pièce lue (voir les niveaux dans `FORMAT.md`).
+- La filiation se prouve par la naissance ou le baptême de l'enfant, par son propre mariage, ou par son décès quand il nomme les parents. Le mariage d'un couple prouve les parents de chacun des époux, pas qu'il a eu tel enfant.
 - Transcrire exactement entre guillemets, noter la cote et la vue, écrire `[?]` après toute lecture incertaine.
 - Un arbre en ligne sert à trouver l'acte, jamais à le remplacer ; ses dates mènent souvent au bon jour, ses lieux et ses décès se trompent plus souvent.
 - Une recherche négative s'écrit aussi : registre, années lues, ce qui manque.

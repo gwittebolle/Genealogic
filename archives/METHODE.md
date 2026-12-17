@@ -43,16 +43,17 @@ Les quatre nombres sont des fractions de l'image : gauche, haut, droite, bas. Da
 Ce qui trompe :
 - une image est souvent une double page, et la même page peut être photographiée deux fois : contrôler la suite des dates avant de conclure à un trou ;
 - des années sont reliées dans le désordre, ou à la fin du registre voisin : sonder la fin du volume avant d'écrire « année absente » ;
-- une table se trompe de jour ou de mois, saute des lignes, perd des pages : **une table ne prouve pas une absence**, et l'acte l'emporte sur elle ;
+- une table se trompe de jour ou de mois, change un prénom, classe un nom sous une autre initiale (B lu V), saute des lignes, perd des pages : **une table ne prouve pas une absence**, et l'acte l'emporte sur elle ;
 - l'intitulé d'un registre ment parfois (« naissances » qui contient aussi mariages et décès) : ouvrir une vue ;
 - publications et actes de mariage sont deux choses ; la publication nomme déjà les parents ;
 - les registres d'une commune comprennent souvent ceux d'anciennes communes ou de plusieurs paroisses. Un lieu illisible est souvent une commune disparue voisine.
 
 ## Où chercher quand l'acte résiste
-- **Décès d'abord** pour quelqu'un mort après 1800 : l'acte donne souvent les parents et la commune de naissance. Un parent âgé meurt souvent chez l'enfant qui l'a recueilli.
-- **Mariage avant baptême** : il nomme les quatre parents et souvent la paroisse d'origine. Il se fait d'ordinaire chez l'épouse. Après 1792, il cite la date de décès des parents morts.
+- **Décès d'abord** pour quelqu'un mort après 1800 : l'acte donne souvent les parents et la commune de naissance. Un parent âgé meurt souvent chez l'enfant qui l'a recueilli. Mais le décès est déclaré par des proches ou des voisins : l'âge et les parents y sont parfois faux (neuf ans d'écart et d'autres parents, dans un cas vérifié). Ne le retenir que si le conjoint concorde ; un acte de mariage l'emporte sur lui.
+- **Mariage avant baptême** : il nomme les quatre parents et souvent la paroisse d'origine. Il se fait d'ordinaire chez l'épouse. Après 1792, il cite la date de décès des parents morts. Introuvable chez l'épouse ? Les publications de mariage de la commune de l'époux nomment aussi les quatre parents, et le domicile de l'épouse.
 - **En l'an VII et l'an VIII** (fin 1798 à mi-1800), les mariages sont au chef-lieu de canton, de l'un ou de l'autre époux.
 - **Premier enfant connu** : il borne la date du mariage.
+- **Mentions en marge de la naissance** : le mariage depuis 1897, le décès depuis 1945. Elles relient une génération du XXe siècle sans chercher le mariage.
 - **La famille supplée** : le mariage d'un frère ou d'une sœur nomme les mêmes parents ; parrains et marraines sont souvent grands-parents, oncles ou tantes ; un témoin « frère de l'épouse » remplace un baptême perdu.
 - **Remariage** : une femme introuvable sous son nom peut être veuve, et se chercher sous le nom du premier mari.
 - **Registres religieux parallèles** (1792-1802, et après) : ils donnent la parenté des témoins et les dispenses, que l'état civil tait.
@@ -69,6 +70,6 @@ Ce qui trompe :
 Ils servent à trouver l'acte, jamais à le remplacer.
 
 - **Geneanet** (geneanet.org). L'utilisateur se connecte lui-même. Recherche par nom, prénom et lieu, en essayant les graphies (avec ou sans article, `é`, `s`). Les arbres citent souvent la cote et la vue. Attention : la « vue N » d'un arbre peut être l'image N-1 du site. L'ascendance d'une fiche s'affiche avec les paramètres `m=A` et `v=<générations>` de son adresse. Les dates des arbres sont souvent bonnes, leurs lieux et leurs décès moins. À la main, peu de pages.
-- **Fichier des décès de l'INSEE** (depuis 1970), par deces.matchid.io : se pilote par l'adresse, par exemple `https://deces.matchid.io/search?advanced=true&fuzzy=false&view=table&ln=<Nom>&fn=<Prénom>&bd=1900-1925&bdep=<dép. de naissance>`. Sans `fuzzy=false`, les noms voisins noient le résultat.
+- **Fichier des décès de l'INSEE** (depuis 1970), par deces.matchid.io. Les femmes y sont sous leur nom de naissance. Il se pilote par l'adresse, par exemple `https://deces.matchid.io/search?advanced=true&fuzzy=false&view=table&ln=<Nom>&fn=<Prénom>&bd=1900-1925&bdep=<dép. de naissance>`. Sans `fuzzy=false`, les noms voisins noient le résultat.
 - **FamilySearch** (familysearch.org) : compte gratuit nécessaire, que l'utilisateur ouvre. Beaucoup de films français restent fermés hors de leurs centres.
 - **Sites à abonnement** (Filae et autres) : comme pour Geneanet et FamilySearch, `REGLES.md` demande un seul agent à la fois, à la main. Leur index cite souvent les parents : chercher le **couple** donne les actes de tous les enfants. L'index écorche les noms : essayer les variantes, puis la table du registre. Il n'est pas une pièce lue.

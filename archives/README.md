@@ -7,6 +7,7 @@ Comment trouver et lire un acte, site par site. Les agents lisent d'abord [METHO
 | Calvados | [14-calvados.md](14-calvados.md) | décembre 2026 |
 | Eure | [27-eure.md](27-eure.md) | décembre 2026 |
 | Eure-et-Loir | [28-eure-et-loir.md](28-eure-et-loir.md) | décembre 2026 |
+| Landes | [40-landes.md](40-landes.md) | décembre 2026 |
 | Manche | [50-manche.md](50-manche.md) | décembre 2026 |
 | Mayenne | [53-mayenne.md](53-mayenne.md) | décembre 2026 |
 | Orne | [61-orne.md](61-orne.md) | décembre 2026, site fermé jusqu'en mars 2027 |
@@ -21,7 +22,7 @@ Beaucoup de départements partagent quelques logiciels. La forme des adresses di
 
 | Dans l'adresse ou la page | Même famille que | Vu aussi |
 |---|---|---|
-| `/_recherche-images/show/<notice>/image/<volume>/<n>`, bouton avec `data-visionneuse-url` | Manche, Sarthe, Eure-et-Loir | Yvelines |
+| `/_recherche-images/show/<notice>/image/<volume>/<n>`, bouton avec `data-visionneuse-url` | Manche, Sarthe, Eure-et-Loir, Landes | Yvelines |
 | `/ark:/<autorité>/<registre>/<uuid>`, images en `/images/<uuid>.jpg` | Eure, Calvados | |
 | `/document/FRAD0xx_…`, `/archives/show/FRAD0xx_…`, `/viewer/series/…` | Tarn | Haute-Marne |
 | `/archives-en-ligne/ark:/…/f<vue>`, formulaires `…-search-form.html` | Mayenne | |
