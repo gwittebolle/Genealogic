@@ -361,7 +361,7 @@
       },
       "niveau": "prob",
       "deces": {
-        "date": "21/05/1925",
+        "date": "21/05/1945",
         "lieu": "Auxi-le-Château",
         "dep": "62"
       },
@@ -652,7 +652,7 @@
       ]
     },
     "45": {
-      "nom": "Madeleine Madeleine Tanguy",
+      "nom": "Madeleine Tanguy",
       "naissance": {
         "date": "11/04/1873",
         "lieu": "Daoulas",
@@ -989,7 +989,7 @@
       ]
     },
     "76": {
-      "nom": "François François Ozouf",
+      "nom": "François Ozouf",
       "naissance": {
         "date": "09/01/1838",
         "lieu": "Isigny-sur-Mer",
@@ -1141,7 +1141,7 @@
       },
       "niveau": "sur",
       "deces": {
-        "date": "24/11/1869",
+        "date": "24/11/1889",
         "lieu": "Plouescat",
         "dep": "29"
       },
@@ -1384,7 +1384,7 @@
       ]
     },
     "115": {
-      "nom": "Élisabeth Élisabeth Chassagne",
+      "nom": "Élisabeth Chassagne",
       "naissance": {
         "lieu": "Treignac",
         "dep": "19"
@@ -1655,7 +1655,7 @@
       ]
     },
     "161": {
-      "nom": "Jeanne Jeanne Morvan",
+      "nom": "Jeanne Morvan",
       "naissance": {
         "date": "23/01/1811"
       },
@@ -1846,7 +1846,7 @@
       ]
     },
     "191": {
-      "nom": "Madeleine Madeleine Le Roux",
+      "nom": "Madeleine Le Roux",
       "naissance": {
         "date": "22/03/1817",
         "lieu": "Sizun",

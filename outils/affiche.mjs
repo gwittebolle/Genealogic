@@ -1,13 +1,15 @@
 // Génère l'affiche à encadrer : éventail de huit générations, carte des naissances, deux chiffres, un ancêtre raconté.
-//   node outils/affiche.mjs [--exemple | --donnees <dossier>] [--communes] [--pdf]   ->  <dossier>/affiche/affiche.html (et .pdf)
+//   node outils/affiche.mjs [--exemple | --donnees <dossier>] [--communes] [--preuves | --epreuve] [--pdf]   ->  <dossier>/affiche/affiche.html (et .pdf)
 // --communes : télécharge une fois les contours des communes (geo.api.gouv.fr, seuls les numéros de département sont envoyés).
+// --preuves : feuille de contrôle (affiche-preuves.html), en pâle les ancêtres qu'une chaîne d'actes ne relie pas à la personne de départ.
+// --epreuve : une page A4 à taille réelle (epreuve-a4.html), pour juger les plus petits textes sur une imprimante de bureau.
 // --pdf : imprime par le Chrome ou l'Edge installé ; sinon, ouvrir la page et Ctrl+P, « Enregistrer au format PDF ».
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { dossierDonnees, lire, generation, canonique, personne, brancheFermee } from './arbre.mjs';
+import { dossierDonnees, lire, generation, canonique, personne, brancheFermee, rupture } from './arbre.mjs';
 import { gabarit, remplir, enScript, html, decoupe, deLieu, aLieu, annees, datesCourtes, lieux, departements, signaler, metier, FAMILLES, lignees, cote, sosas } from './pages.mjs';
 
 const dossier = dossierDonnees(), option = o => process.argv.includes(o);
@@ -16,11 +18,20 @@ const depart = arbre.personnes['1'];
 if (!depart) throw new Error('la personne de départ (Sosa 1) manque');
 const LG = lignees(arbre, config), { trouver, absents } = lieux();
 const reglage = config.affiche || {}, reste = [];
+if (option('--preuves') && option('--epreuve')) throw new Error('--preuves et --epreuve : une seule feuille à la fois');
+const mode = option('--preuves') ? 'preuves' : option('--epreuve') ? 'epreuve' : '';
 
 // --- format ---
 const format = reglage.format || '50x70', [larg, haut] = (format.match(/^(\d+)x(\d+)$/) || []).slice(1).map(n => n * 10);
 if (!larg || haut / larg < 1.24 || haut / larg > 1.5) throw new Error(`config.json, affiche.format « ${format} » : attendu largeur x hauteur en cm, en portrait (50x70, 40x50, 30x40…)`);
 const debord = Number(reglage.fond_perdu_mm ?? 3), zoom = larg / 400, hauteur = haut / zoom;
+if (reglage.fond && reglage.fond !== 'blanc') throw new Error(`config.json, affiche.fond « ${reglage.fond} » : attendu "blanc", ou rien pour le fond crème`);
+
+// --- le fil : la lignée du nom (2, 4, 8…) ou celle des mères (3, 7, 15…), d'une seule couleur du centre au bord ---
+const FILS = { pere: s => (s & (s - 1)) === 0, mere: s => ((s + 1) & s) === 0 };
+if (reglage.fil && !FILS[reglage.fil]) throw new Error(`config.json, affiche.fil « ${reglage.fil} » : attendu "pere" ou "mere"`);
+if (reglage.fil_couleur && !/^#[0-9a-f]{6}$/i.test(reglage.fil_couleur)) throw new Error(`config.json, affiche.fil_couleur « ${reglage.fil_couleur} », attendu #rrggbb`);
+const surFil = s => !!reglage.fil && FILS[reglage.fil](s);
 
 // --- l'éventail ---
 const cases = {}, fermees = [];
@@ -30,7 +41,11 @@ for (let s = 2; s < 256; s++) {
   const d = decoupe(p.nom), sansNom = !!p.enfant_trouve;   // enfant trouvé : ses prénoms tiennent lieu de nom
   const mots = p.nom.split(/\s+/);
   cases[s] = { premier: sansNom ? mots.slice(0, -1).join(' ') : d.premier, nom: sansNom ? mots.at(-1) : d.nom, dates: datesCourtes(arbre, s), sansNom };
+  if (surFil(s)) cases[s].fil = true;
+  if (rupture(arbre, s) !== null) cases[s].pale = true;
 }
+const nommes = Object.keys(cases).length, pales = Object.values(cases).filter(c => c.pale).length;
+if (mode !== 'preuves') for (const c of Object.values(cases)) delete c.pale;
 for (let s = 1; s < 128; s++) {
   const p = personne(arbre, s);
   if (!p || (s > 1 && brancheFermee(arbre, s))) continue;
@@ -81,7 +96,7 @@ let ref = null;
 if (LR.commune) {
   ref = trouver({ lieu: LR.commune, dep: LR.dep, coord: LR.coord });
   if (!ref) throw new Error(`config.json, lieu_reference : « ${LR.commune} » (${LR.dep || 'dep manquant'}) introuvable`);
-} else if (ancetres.length) ref = Object.values(LIEUX).sort((a, b) => autour(b.xy) - autour(a.xy))[0];
+} else if (naissances.length) ref = Object.values(LIEUX).sort((a, b) => autour(b.xy) - autour(a.xy))[0];   // seule la personne de départ placée : son lieu
 
 const W = 640, H = 400, M = reglage.carte || {};
 let cadre;   // centre et largeur en km
@@ -99,6 +114,7 @@ const touche = pts => { let a = 1 / 0, b = 1 / 0, c = -1 / 0, d = -1 / 0; for (c
 const trace = pts => pts.filter((p, i) => !i || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]).map((p, i) => (i ? 'L' : 'M') + p).join('');
 const deps = departements().map(d => ({ ...d, px: d.anneaux.map(a => a.map(proj)) })).filter(d => d.px.some(touche));
 let contours = [], limites = deps.flatMap(d => d.px.filter(touche).map(a => trace(a) + 'Z'));
+const terre = limites;   // les départements fermés : les alvéoles restent dedans, pas en mer
 
 // contours des communes : demandés par --communes, gardés dans <dossier>/fonds/, repris ensuite sans réseau
 const fonds = path.join(dossier, 'fonds'), fichier = d => path.join(fonds, `communes-${d}.json`);
@@ -165,7 +181,10 @@ const origine = a0.n ? `${ne}${ne ? 'en ' : ''}${a0.n}${ln ? ' ' + aLieu(ln) : '
 // le début annoncé est celui de l'ancêtre raconté : deux dates différentes sur l'affiche se contrediraient
 const debut = raconte && annees(personne(arbre, raconte)).n;
 const titre = config.titre || `Les ancêtres ${deLieu(depart.nom)}`;
-const sousTitre = [origine, comptes.length ? `${comptes.length} ancêtre${comptes.length > 1 ? 's' : ''} retrouvé${comptes.length > 1 ? 's' : ''} sur ${gmax} générations${debut ? `, de ${Math.floor(debut / 10) * 10} à nos jours` : ''}` : 'arbre à compléter'].filter(Boolean).join(' · ');
+let sousTitre = [origine, comptes.length ? `${comptes.length} ancêtre${comptes.length > 1 ? 's' : ''} retrouvé${comptes.length > 1 ? 's' : ''} sur ${gmax} générations${debut ? `, de ${Math.floor(debut / 10) * 10} à nos jours` : ''}` : 'arbre à compléter'].filter(Boolean).join(' · ');
+if (mode === 'preuves') sousTitre = `Feuille de contrôle : en pâle, ${pales} ancêtre${pales > 1 ? 's' : ''} sur ${nommes} qu'une chaîne d'actes lus ne relie pas à ${decoupe(depart.nom).premier}`;
+const nomFil = reglage.fil === 'pere' ? decoupe((personne(arbre, 2) || depart).nom).nom : '';
+const legendeFil = !reglage.fil ? '' : `<div class="fil"><i></i>${reglage.fil === 'pere' ? (nomFil ? `Les ${html(nomFil)}, de père en fils` : 'De père en fils') : 'De mère en fille'}</div>`;
 const conjoint = config.conjoint?.nom ? { ...decoupe(config.conjoint.nom), annee: config.conjoint.annee || '', lien: config.conjoint.lien || '' } : null;
 const descendants = (config.descendants || []).filter(e => e?.nom);
 if (descendants.length > 5) console.log(`${descendants.length} enfants dans config.json : au-delà de 5, les prénoms se touchent.`);
@@ -174,20 +193,33 @@ const manquent = 254 - Object.keys(cases).length - Array.from({ length: 254 }, (
 const D = {
   cases, fermees, centre: { prenom: D0.prenom, nom: D0.nom, annee: a0.n || '' }, conjoint, descendants, raconte,
   carte: { cadre: [W, H], pxkm, centre: ref && LIEUX[ref.cle] ? ref.cle : null, lieux: Object.fromEntries(Object.values(LIEUX).map(l => [l.cle, { nom: l.nom, xy: proj(l.xy) }])),
-    gens: naissances.map(x => ({ lieu: x.l.cle, br: x.s === 1 ? 'moi' : cote(x.s), an: annees(x.p).n || 0 })), contours, deps: limites, noms },
+    gens: naissances.map(x => ({ lieu: x.l.cle, br: x.s === 1 ? 'moi' : cote(x.s), an: annees(x.p).n || 0 })), contours, deps: limites, noms,
+    ...(limites !== terre && { terre }) },   // avec --communes, les limites sont des segments ouverts : la terre part à part
 };
-const sortie = path.join(dossier, 'affiche'), page = path.join(sortie, 'affiche.html'), pdf = path.join(sortie, `affiche-${format}.pdf`);
+const sortie = path.join(dossier, 'affiche'), base = { preuves: 'affiche-preuves', epreuve: 'epreuve-a4' }[mode] || 'affiche';
+const page = path.join(sortie, base + '.html'), pdf = path.join(sortie, mode === 'epreuve' ? 'epreuve-a4.pdf' : `${base}-${format}.pdf`);
 const L = larg + 2 * debord, HT = haut + 2 * debord;
+// l'épreuve : une feuille A4 découpée dans l'affiche à taille réelle, au milieu du haut de l'éventail, là où sont les plus petits noms
+const ex = Math.max(0, L / 2 - 105), ey = Math.min(Math.max(0, .14 * HT), Math.max(0, HT - 297));
+const EPREUVE = mode !== 'epreuve' ? '' : `@page { size: 210mm 297mm; margin: 0; }
+  html, body { width: 210mm; height: 297mm; overflow: hidden; margin: 0; background: var(--papier); }
+  .page { margin: 0; box-shadow: none; position: fixed; left: -${ex.toFixed(1)}mm; top: -${ey.toFixed(1)}mm; }   /* fixed : l'affiche ne compte pas dans la largeur du document, Chrome ne la réduit pas */
+  .epreuve { position: fixed; left: 8mm; bottom: 8mm; z-index: 2; background: #fff; padding: 2.5mm 3.5mm; font: 9pt/1.4 system-ui, sans-serif; color: #23211d; }
+  .epreuve i { display: block; width: 100mm; border-top: .4mm solid; margin-top: 1.5mm; }`;
 fs.mkdirSync(sortie, { recursive: true });
 fs.writeFileSync(page, remplir(gabarit('affiche.html'), {
-  TITRE: html(titre), SOUSTITRE: html(sousTitre), PAGE: `${L}mm ${HT}mm`, COTES: `width: ${L}mm; height: ${HT}mm; padding: ${debord}mm;`,
+  TITRE: html(titre), SOUSTITRE: html(sousTitre), PAGE: mode === 'epreuve' ? '210mm 297mm' : `${L}mm ${HT}mm`, COTES: `width: ${L}mm; height: ${HT}mm; padding: ${debord}mm;`,
+  PAPIER: reglage.fond === 'blanc' ? '#ffffff' : '#f6f0e4', EPREUVE,
+  ETIQUETTE: mode === 'epreuve' ? `<div class="epreuve">Épreuve à taille réelle, format ${format}. Imprimer à 100 %, sans ajuster à la page : ce trait doit mesurer 10 cm.<i></i></div>` : '',
   HAUTEUR: `${hauteur.toFixed(2)}mm`, ZOOM: zoom, CLASSE: hauteur >= 530 ? 'haute' : '',
-  TEINTES: LG.map(l => `--l${l.s}: ${l.couleur};`).join(' '),
-  LIGNEES: LG.map(l => `<div style="--c:var(--l${l.s})"><b>${html(l.nom)}</b>${l.origine}</div>`).join(''),
+  TEINTES: LG.map(l => `--l${l.s}: ${l.couleur};`).join(' ') + ` --fil: ${reglage.fil_couleur || '#b3261e'};`,
+  LIGNEES: LG.map(l => `<div style="--c:var(--l${l.s})"><b>${html(l.nom)}</b>${l.origine}</div>`).join('') + legendeFil,
   DROITE: chiffres.join('') + blocAieul, DONNEES: enScript(D), EVENTAIL: gabarit('affiche-eventail.js'), HEXAGONES: gabarit('affiche-carte.js'),
 }), 'utf8');
 console.log(`Affiche écrite : ${page}`);
 console.log(`${larg} x ${haut} mm${debord ? `, plus ${debord} mm de fond perdu de chaque côté` : ''} ; ${manquent} cases vides sur 254 ; ${naissances.length} naissances sur la carte, ${Math.round(cadre.l)} km de large`);
+if (pales && mode !== 'preuves') console.log(`${nommes - pales} noms sur ${nommes} sont reliés à la personne de départ par une chaîne d'actes lus ; --preuves montre les ${pales} autres`);
+if (mode === 'epreuve') console.log('Épreuve : imprimer à 100 % sur une feuille A4, puis vérifier que le trait mesure 10 cm et que les noms se lisent');
 signaler(absents);
 if (reste.length) console.log(`Reste à compléter (consignes visibles à l'écran, absentes de l'impression) :\n  ${reste.join('\n  ')}`);
 

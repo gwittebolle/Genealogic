@@ -11,13 +11,14 @@ Vous aidez une personne à remonter son ascendance **sur pièces** : chaque lien
 ## Commandes
 ```bash
 node outils/demarrer.mjs "Prénoms NOM"          # crée mes-donnees/ avec la personne de départ
-node outils/etat.mjs                             # ce qu'on sait, génération par génération
+node outils/etat.mjs                             # ce qu'on sait, génération par génération, et les liens faibles qui coupent le plus d'ancêtres
 node outils/trous.mjs                            # cases vides et liens à prouver, les plus proches d'abord
 node outils/deja.mjs <nom> [sosa]                # ce qu'on sait déjà d'un nom : à lancer avant toute consigne de mission
 node outils/reporter.mjs rapports/<id>.md        # à blanc ; puis --appliquer (copie de sauvegarde avant)
 node outils/valider.mjs                          # contrôle du format
 node outils/site.mjs                             # site : mes-donnees/site/index.html
 node outils/affiche.mjs [--communes] [--pdf]     # affiche : mes-donnees/affiche/ ; dit ce qui reste à compléter
+node outils/affiche.mjs --preuves | --epreuve     # feuille de contrôle des preuves ; page A4 à taille réelle
 npm test                                         # tests des outils sur la famille fictive
 ```
 Ajouter `--exemple` pour travailler sur la famille fictive, ou `--donnees <dossier>` pour un autre dossier.

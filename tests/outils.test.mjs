@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { RACINE, generation, lignee, enfant, canonique, annee, brancheFermee } from '../outils/arbre.mjs';
+import { RACINE, generation, lignee, enfant, canonique, annee, brancheFermee, rupture, places, gains } from '../outils/arbre.mjs';
 import { datesCourtes, decoupe, deLieu, lieux, metier } from '../outils/pages.mjs';
 
 // Les outils tournent dans ce processus, sans en lancer d'autres : sur certains postes d'entreprise,
@@ -62,6 +62,41 @@ test('branche fermée par un père inconnu', () => {
   assert.equal(brancheFermee(arbre, 26), true);
   assert.equal(brancheFermee(arbre, 53), true);
   assert.equal(brancheFermee(arbre, 27), false);
+});
+
+test('chaîne de preuve : le lien faible le plus proche de la personne de départ la casse', () => {
+  const arbre = { personnes: { 1: { niveau: 'fam' }, 2: { niveau: 'fam' }, 4: { niveau: 'ama' }, 8: { niveau: 'sur' }, 9: { niveau: 'sur' }, 3: { niveau: 'sur' }, 6: { niveau: 'sur' }, 7: { niveau: 'sur' } } };
+  assert.equal(rupture(arbre, 6), null);
+  assert.equal(rupture(arbre, 4), 4);
+  assert.equal(rupture(arbre, 8), 4, 'un acte lu plus haut ne répare pas le lien du dessous');
+  assert.equal(rupture(arbre, 14), 14, 'une case vide casse la chaîne');
+});
+
+test('gain d\'un lien faible : les ancêtres qu\'il relierait seul, implexes compris', () => {
+  const sur = { niveau: 'sur' }, arbre = { implexes: { 14: 8 }, personnes: { 1: { niveau: 'fam' }, 2: { niveau: 'fam' }, 3: { niveau: 'fam' },
+    4: sur, 5: sur, 6: sur, 7: { niveau: 'ama' }, 8: sur, 9: sur, 16: sur, 17: { niveau: 'ama' } } };
+  assert.deepEqual(places(arbre).filter(s => s > 9), [14, 15, 16, 17, 28, 29], 'le couple 8-9 et ses parents figurent aussi en 14-15');
+  assert.deepEqual(gains(arbre), { 7: 4, 17: 1 }, '7, 14, 15 et 28 ; 29 a un second lien faible, 17 en 29');
+});
+
+test('valider : dates qui se contredisent et même personne à deux Sosa', async () => {
+  const d = copieExemple(), f = path.join(d, 'arbre.json'), a = JSON.parse(fs.readFileSync(f, 'utf8'));
+  a.personnes[17].deces = { date: '1890' };   // mère morte avant la naissance de son enfant (8, 1932)
+  a.personnes[16].naissance = { date: '1900' }; a.personnes[16].mariage = { date: '1910' };
+  a.personnes[18].naissance = { ...a.personnes[9].naissance }; a.personnes[18].nom = a.personnes[9].nom;
+  fs.writeFileSync(f, JSON.stringify(a));
+  const t = await outil('valider.mjs', '--donnees', d);
+  assert.match(t, /17 .* : morte en 1890, avant la naissance de son enfant \(1932\)/);
+  assert.match(t, /16 .* : marié à 10 ans/);
+  assert.match(t, /9 et 18 .* : même nom et même naissance/);
+  assert.match(t, /0 erreur/, 'des avertissements, pas des erreurs');
+});
+
+test('etat et trous : la chaîne de preuve et le gain de chaque lien faible', async () => {
+  const e = await outil('etat.mjs', '--exemple');
+  assert.match(e, /chaîne/);
+  assert.match(e, /16 Pierre Martel \[ama\] : 5\n/);
+  assert.match(await outil('trous.mjs', '--exemple'), /16 \(gén\. 5\) Pierre Martel \[ama\], relierait 5 ancêtres/);
 });
 
 test("l'exemple est valide", async () => {
@@ -177,4 +212,40 @@ test('site et affiche : la famille fictive, branche fermée, personnes vivantes,
   const v = donneesDe(path.join(d, 'affiche', 'affiche.html'));
   assert.deepEqual(v.fermees, [{ sosa: 26, texte: 'père inconnu' }]);
   assert.equal(v.cases[26], undefined);
+});
+
+test('affiche : fil du nom, fond blanc, feuille de contrôle, épreuve A4, réglages refusés', async () => {
+  const d = copieExemple(), fc = path.join(d, 'config.json'), c = JSON.parse(fs.readFileSync(fc, 'utf8'));
+  const regler = r => fs.writeFileSync(fc, JSON.stringify({ ...c, affiche: { ...c.affiche, ...r } }));
+  regler({ fil: 'pere', fond: 'blanc' });
+  assert.match(await outil('affiche.mjs', '--donnees', d), /30 noms sur 144 sont reliés/);
+  const page = path.join(d, 'affiche', 'affiche.html'), v = donneesDe(page), texte = fs.readFileSync(page, 'utf8');
+  assert.deepEqual(Object.keys(v.cases).filter(s => v.cases[s].fil).map(Number), [2, 4, 8, 16, 32, 64]);
+  assert.ok(!Object.values(v.cases).some(x => x.pale), 'rien de pâle sur l\'affiche à encadrer');
+  assert.match(texte, /--papier: #ffffff/);
+  assert.match(texte, /Les Martel, de père en fils/);
+
+  regler({ fil: 'mere' });
+  await outil('affiche.mjs', '--donnees', d, '--preuves');
+  const p = donneesDe(path.join(d, 'affiche', 'affiche-preuves.html'));
+  assert.deepEqual(Object.keys(p.cases).filter(s => p.cases[s].fil).map(Number), [3, 7, 15, 31, 63, 127].filter(s => p.cases[s]));
+  assert.equal(p.cases[10].pale, true, 'Charles Le Goff, lien vu dans un arbre en ligne');
+  assert.equal(p.cases[2].pale, undefined);
+
+  await outil('affiche.mjs', '--donnees', d, '--epreuve');
+  assert.match(fs.readFileSync(path.join(d, 'affiche', 'epreuve-a4.html'), 'utf8'), /@page \{ size: 210mm 297mm/);
+
+  for (const [r, motif] of [[{ fil: 'oncle' }, /affiche\.fil/], [{ fond: 'gris' }, /affiche\.fond/], [{ fil_couleur: 'rouge' }, /fil_couleur/]]) {
+    regler(r);
+    await assert.rejects(() => outil('affiche.mjs', '--donnees', d), motif);
+  }
+});
+
+test('affiche : largeur de carte imposée quand seule la personne de départ est placée', async () => {
+  const d = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'genealogic-')), 'donnees');
+  await outil('demarrer.mjs', 'Camille Exemple', '--naissance', '01/01/2000', '--lieu', 'Caen', '--dep', '14', '--donnees', d);
+  const fc = path.join(d, 'config.json'), c = JSON.parse(fs.readFileSync(fc, 'utf8'));
+  c.affiche.carte.largeur_km = 50;
+  fs.writeFileSync(fc, JSON.stringify(c));
+  assert.match(await outil('affiche.mjs', '--donnees', d), /50 km de large/);
 });

@@ -86,8 +86,13 @@ Réglages de l'affiche et du site. **Tout est facultatif** : un champ laissé vi
 | `conjoint` : `nom`, `annee`, `lien` | sous le centre de l'éventail (`"lien": "son épouse"`) | rien |
 | `descendants` : `[{ "nom": "Paul", "annee": 1990, "enfants": [{ "nom": "Zoé", "annee": 2020 }] }]` | enfants et petits-enfants, cinq enfants au plus | rien |
 | `affiche` : `format`, `fond_perdu_mm`, `carte.largeur_km` | `50x70`, `40x50`, `30x40`… en cm ; débord pour l'imprimeur (0 pour une impression chez soi) ; largeur de la carte autour du lieu de référence | `50x70`, 3 mm, cadrage automatique |
+| `affiche.fond` | `"blanc"` : rien n'est imprimé sous le dessin, le papier fait le fond. Pour une imprimante de bureau, qui laisserait un liseré blanc autour du crème | fond crème |
+| `affiche.fil`, `affiche.fil_couleur` | `"pere"` : la lignée du nom, de père en fils, d'une seule couleur du centre au bord ; `"mere"` : celle des mères, de mère en fille. Une ligne de légende s'ajoute sous les lignées | pas de fil ; rouge `#b3261e` |
+
+Sur la carte, une alvéole fait de 2 à 5 mm : à cette taille, deux teintes de même clarté se confondent. Pour les quatre lignées, prendre deux couleurs foncées et deux claires.
 
 ## Pages produites
 - `node outils/site.mjs` écrit `site/index.html` dans le dossier de données : constellation, territoires, statistiques, fiches et pièces. La page s'ouvre d'un double-clic ; elle lit les images dans `actes/`, à côté d'elle. Les parents, grands-parents et arrière-grands-parents inconnus y figurent en pointillé, « à compléter ».
 - `node outils/affiche.mjs` écrit `affiche/affiche.html`. Les encadrés « À compléter » se voient à l'écran et ne s'impriment pas. `--pdf` imprime par le Chrome installé (ou Edge sous Windows) ; `--communes` télécharge une fois les contours des communes quand la carte est assez serrée pour les montrer.
+- `--preuves` écrit à la place `affiche/affiche-preuves.html`, une feuille de contrôle : en pâle, les ancêtres qu'une chaîne d'actes lus (niveaux `sur` ou `fam` à chaque génération) ne relie pas à la personne de départ. `--epreuve` écrit `affiche/epreuve-a4.html`, une page A4 découpée dans l'affiche à taille réelle, avec un trait de 10 cm pour contrôler l'échelle.
 - Les gabarits sont dans `gabarits/` ; `fonds/` contient les contours des départements et le centre des communes. **Ne pas retoucher les pages produites** : elles sont réécrites à chaque fois.

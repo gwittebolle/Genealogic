@@ -1,9 +1,10 @@
 // La carte de l'affiche : un hexagone par naissance, sur une grille commune, groupés par commune et par lignée.
 // o : cadre [largeur, hauteur], pxkm (unités par km), lieux { cle: { nom, xy } } déjà projetés, gens [{ lieu, br, an }], centre (clé du lieu de référence),
-//     contours [tracés des communes], deps [tracés des départements], noms [{ nom, points }] (départements à nommer, emplacements possibles).
+//     contours [tracés des communes], deps [tracés des départements], noms [{ nom, points }] (départements à nommer, emplacements possibles),
+//     terre [départements fermés, si deps ne l'est pas] : une alvéole ne tombe pas en mer.
 // Une naissance hors du cadre devient une flèche au bord, avec sa distance au lieu de référence.
 function carteHexagones(svg, o) {
-  const NS = 'http://www.w3.org/2000/svg', ALV = o.pxkm < 1 ? 4.2 : 6.5, TAILLE = 11,   // hexagones plus petits quand la carte couvre plusieurs régions
+  const NS = 'http://www.w3.org/2000/svg', ALV = o.pxkm < 1 ? 2.8 : 6.5, TAILLE = 11,   // hexagones plus petits quand la carte couvre plusieurs régions : assez pour que les communes du littoral restent à terre sans partir à 100 km
      ff = 'system-ui, sans-serif', encre = '#23211d', gris = '#786e60';
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
   const [W, H] = o.cadre, couleur = br => br === 'moi' ? 'var(--or)' : `var(--l${br})`, position = l => o.lieux[l].xy;
@@ -29,6 +30,8 @@ function carteHexagones(svg, o) {
   // grille commune à toute la carte : deux communes voisines ne se chevauchent jamais et gardent une case vide entre elles
   const hexagone = (x, y, s) => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 180 * (60 * i - 30); return `${(x + s * Math.cos(a)).toFixed(1)},${(y + s * Math.sin(a)).toFixed(1)}`; }).join(' ');
   const pris = new Set(), hexas = [], boites = {};
+  // la terre : un tracé invisible des départements fermés, pour savoir si une case tombe en mer
+  const terre = el('path', { d: (o.terre || o.deps).join(''), fill: 'none', stroke: 'none' }, svg), surTerre = (x, y) => terre.isPointInFill(new DOMPoint(x, y));
   const surCarte = Object.keys(parLieu).filter(dedans).sort((a, b) => parLieu[b].length - parLieu[a].length);
   surCarte.forEach(lieu => {
     const [px, py] = position(lieu), ici = [...parLieu[lieu]].sort((a, b) => a.br.localeCompare(b.br) || a.an - b.an);
@@ -42,7 +45,11 @@ function carteHexagones(svg, o) {
         libres.push({ q, r, x, y, d: Math.hypot(x - px, y - py) });
       }
     }
-    const cases = libres.sort((a, b) => a.d - b.d).slice(0, ici.length);
+    // les cases à terre d'abord ; un lieu hors des départements dessinés (étranger) garde les plus proches, où qu'elles soient
+    libres.sort((a, b) => a.d - b.d);
+    const aTerre = surTerre(px, py), terriennes = [];
+    if (aTerre) for (const c of libres) { if (surTerre(c.x, c.y)) terriennes.push(c); if (terriennes.length === ici.length) break; }
+    const cases = (terriennes.length === ici.length ? terriennes : libres).slice(0, ici.length);
     cases.sort((a, b) => Math.atan2(a.y - py, a.x - px) - Math.atan2(b.y - py, b.x - px));
     cases.forEach(({ q, r, x, y }, i) => {
       [[0, 0], [1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]].forEach(([dq, dr]) => pris.add((q + dq) + ',' + (r + dr)));

@@ -10,4 +10,5 @@
 ## État
 - 2026-12-14 : socle (format `genealogic/1`, outils de l'arbre, famille fictive, `/demarrer`, `/reporter`).
 - 2026-12-15 : site et affiche, agents, `/mission`, recettes de neuf départements. Documentation relue par un agent qui ne connaissait pas le projet.
+- 2026-12-17 : recette des Landes et leçons de méthode (publications de mariage, décès déclarés par des voisins, preuve de filiation, budget en captures) ; chaîne de preuve et gain de chaque lien faible dans `etat` et `trous` ; contrôles de dates et doublons dans `valider` ; fil du nom, fond blanc, feuille de contrôle et épreuve A4 sur l'affiche ; plus d'alvéole en mer sur la carte.
 - Essayé : un acte d'état civil de la Manche, de la recherche aux pages. Pas encore essayés : `/mission` tapé par un utilisateur, un registre paroissial, `remonteur`, les autres recettes depuis ce dépôt, le parcours sur Mac, un agent d'un autre fournisseur.

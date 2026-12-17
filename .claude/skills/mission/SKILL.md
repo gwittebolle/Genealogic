@@ -9,7 +9,7 @@ argument-hint: "[personne, Sosa ou question ; vide = la plus utile]"
 But : un agent part avec une consigne qui tient en dix lignes, sans refaire ce qui est fait, et revient avec un compte rendu que `/reporter` peut lire.
 
 ## 1. Choisir le but
-Si l'utilisateur n'a rien précisé : la première ligne d'« À faire » dans `mes-donnees/MISSIONS.md` ; si la file est vide, `node outils/trous.mjs`. Prendre alors une case vide ou un lien faible proche de la personne de départ, dont l'enfant a une date et un lieu connus.
+Si l'utilisateur n'a rien précisé : la première ligne d'« À faire » dans `mes-donnees/MISSIONS.md` ; si la file est vide, `node outils/trous.mjs`. Prendre alors une case vide ou un lien faible proche de la personne de départ, dont l'enfant a une date et un lieu connus. À distance égale, préférer le lien faible dont la preuve relierait le plus d'ancêtres à la personne de départ : `trous` donne ce nombre, `node outils/etat.mjs` classe les cinq meilleurs, liens probables compris.
 
 Écarter :
 - toute personne vivante ou trop récente (règle de `REGLES.md`). Le parent manquant d'un vivant se demande à la famille ;

@@ -7,7 +7,7 @@
 <style>
   /* cotes sur une feuille de 400 mm de large, agrandie ensuite au format choisi (--zoom) */
   @page { size: __PAGE__; margin: 0; }
-  :root { --papier: #f6f0e4; --encre: #2b2620; --centre: #e9dcc3; --or: #d6a526; --gris: #786e60; --filet: #d6c9b1; --vide: #ece5d6;
+  :root { --papier: __PAPIER__; --encre: #2b2620; --centre: #e9dcc3; --or: #d6a526; --gris: #786e60; --filet: #d6c9b1; --vide: #ece5d6;
     __TEINTES__ }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #e4ddcf; }
@@ -28,6 +28,8 @@
   .lignees { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 6mm; text-align: center; }
   .lignees div { font-size: 11pt; color: var(--gris); }
   .lignees b { display: block; font-size: 15pt; font-weight: normal; color: var(--encre); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1mm; }
+  .lignees .fil { grid-column: 1 / -1; margin-top: 3mm; font-size: 12pt; font-style: italic; }
+  .fil i { display: inline-block; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--fil); margin-right: 2.5mm; vertical-align: -.2mm; }
   .lignees b::before { content: ""; display: inline-block; width: 3.6mm; height: 3.6mm; border-radius: 50%; background: var(--c); margin-right: 2.5mm; vertical-align: .3mm; }
   .bas { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10mm; align-items: center; border-top: .3mm solid var(--filet); padding-top: 6mm; }
   .haute .bas { padding-top: 10mm; }
@@ -46,9 +48,11 @@
   /* consignes à l'écran pour ce qui reste à remplir : elles ne s'impriment pas */
   .a-completer { font: 11pt/1.5 system-ui, sans-serif; color: #a0522d; border: .3mm dashed currentColor; padding: 3mm 4mm; margin-top: 4mm; }
   @media print { html, body { background: var(--papier); } .page { margin: 0; box-shadow: none; } .a-completer { display: none; } }
+  __EPREUVE__
 </style>
 </head>
 <body>
+__ETIQUETTE__
 <div class="page"><div class="feuille __CLASSE__">
   <header>
     <p class="sur-titre">Arbre d'ascendance</p>

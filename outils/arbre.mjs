@@ -93,6 +93,36 @@ export function brancheFermee(arbre, s) {
   return false;
 }
 
+// Chaîne de preuve : un ancêtre est relié à la personne de départ si chaque lien, de lui jusqu'à elle,
+// repose sur un acte lu (« sur ») ou sur ce que dit la famille (« fam »). Une case vide casse la chaîne.
+export const SOLIDES = ['sur', 'fam'];
+// Les liens faibles du chemin, du plus haut au plus proche de la personne de départ.
+export function liensFaibles(arbre, s) {
+  const l = [];
+  for (let g = s; g >= 2; g = enfant(g)) if (!SOLIDES.includes(personne(arbre, g)?.niveau)) l.push(g);
+  return l;
+}
+// Le lien le plus proche de la personne de départ qui casse la chaîne, ou null si elle est continue.
+export const rupture = (arbre, s) => liensFaibles(arbre, s).at(-1) ?? null;
+
+// Les places occupées, implexes compris : un couple saisi une fois figure à chacune de ses places.
+export function places(arbre) {
+  const vues = new Set(Object.keys(arbre.personnes).map(Number).filter(k => k > 1 && canonique(arbre, k) === k));
+  const file = [1, ...vues];
+  for (let i = 0; i < file.length; i++) for (const p of [2 * file[i], 2 * file[i] + 1]) {
+    if (!vues.has(p) && generation(p) <= 52 && personne(arbre, p)) { vues.add(p); file.push(p); }
+  }
+  return [...vues].sort((a, b) => a - b);
+}
+
+// Ce que rapporterait la preuve de chaque lien faible : le nombre d'ancêtres dont c'est le seul lien faible,
+// donc qu'elle relierait à la personne de départ (lui compris).
+export function gains(arbre) {
+  const g = {};
+  for (const s of places(arbre)) { const l = liensFaibles(arbre, s); if (l.length === 1) g[l[0]] = (g[l[0]] || 0) + 1; }
+  return g;
+}
+
 export function lireRapports(dossier) {
   const d = path.join(dossier, 'rapports');
   if (!fs.existsSync(d)) return [];

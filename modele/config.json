@@ -41,6 +41,9 @@
   "affiche": {
     "format": "50x70",
     "fond_perdu_mm": 3,
+    "fond": "",
+    "fil": "",
+    "fil_couleur": "",
     "carte": {
       "largeur_km": null
     }
